@@ -1,0 +1,176 @@
+{
+  "researchSnapshot": "2026-12-01",
+  "status": "initial-research-baseline",
+  "evidenceLabels": [
+    "published_benchmark",
+    "knobs_experiment",
+    "estimate",
+    "qualitative",
+    "unknown"
+  ],
+  "providers": [
+    {
+      "id": "openai",
+      "displayName": "OpenAI",
+      "apiSurface": "Responses API",
+      "models": [
+        {
+          "id": "gpt-6.2-astra",
+          "displayName": "GPT-6.2 Astra",
+          "contextWindowTokens": 1050000,
+          "maxInputTokens": 922000,
+          "maxOutputTokens": 128000,
+          "reasoning": {
+            "mode": "reasoning.effort",
+            "supportedValues": ["low", "medium", "high", "xhigh", "max"],
+            "rejectsNone": true
+          },
+          "sampling": {
+            "temperature": "unsupported_for_this_model_migration_profile",
+            "topP": "unsupported_for_this_model_migration_profile"
+          },
+          "tools": ["functions", "web_search", "file_search", "computer_use"],
+          "notes": [
+            "Tool calling should use the Responses API.",
+            "Do not assume the API's generic sampling fields are accepted by this model."
+          ],
+          "sourceIds": ["OPENAI-MODELS", "OPENAI-MIGRATE", "OPENAI-REASONING"]
+        },
+        {
+          "id": "gpt-6.2-sol",
+          "displayName": "GPT-6.2 Sol",
+          "contextWindowTokens": 1050000,
+          "maxInputTokens": 922000,
+          "maxOutputTokens": 128000,
+          "reasoning": {
+            "mode": "reasoning.effort",
+            "supportedValues": ["low", "medium", "high", "xhigh", "max"],
+            "rejectsNone": true
+          },
+          "sampling": {
+            "temperature": "unsupported_for_this_model_migration_profile",
+            "topP": "unsupported_for_this_model_migration_profile"
+          },
+          "tools": ["functions", "web_search", "file_search", "computer_use"],
+          "notes": ["Tool calling should use the Responses API."],
+          "sourceIds": ["OPENAI-MODELS", "OPENAI-MIGRATE", "OPENAI-REASONING"]
+        }
+      ]
+    },
+    {
+      "id": "anthropic",
+      "displayName": "Anthropic",
+      "apiSurface": "Messages API",
+      "models": [
+        {
+          "id": "claude-opus-5-5",
+          "displayName": "Claude Opus 5.5",
+          "contextWindowTokens": 1000000,
+          "maxOutputTokens": 128000,
+          "reasoning": {
+            "mode": "adaptive",
+            "effortParameter": "output_config.effort",
+            "defaultEffort": "medium",
+            "supportedValues": "verify_against_effort_reference_before_ui_enablement",
+            "alwaysOn": true
+          },
+          "sampling": {
+            "temperature": "not_verified_model_specific",
+            "topP": "not_verified_model_specific"
+          },
+          "sourceIds": ["ANTHROPIC-OPUS", "ANTHROPIC-THINK", "ANTHROPIC-PRICE"]
+        },
+        {
+          "id": "claude-sonnet-5-5",
+          "displayName": "Claude Sonnet 5.5",
+          "contextWindowTokens": 1000000,
+          "maxOutputTokens": 128000,
+          "reasoning": {
+            "mode": "adaptive",
+            "effortParameter": "output_config.effort",
+            "defaultEffort": "high",
+            "adaptiveThinkingDefault": true
+          },
+          "sampling": {
+            "temperature": "unsupported",
+            "topP": "unsupported",
+            "topK": "unsupported"
+          },
+          "sourceIds": ["ANTHROPIC-SONNET", "ANTHROPIC-THINK", "ANTHROPIC-PRICE"]
+        },
+        {
+          "id": "claude-haiku-5-5",
+          "displayName": "Claude Haiku 5.5",
+          "contextWindowTokens": 1000000,
+          "maxOutputTokens": 128000,
+          "reasoning": {
+            "mode": "adaptive",
+            "effortParameter": "output_config.effort",
+            "defaultEffort": "medium",
+            "adaptiveThinkingDefault": true
+          },
+          "sampling": {
+            "temperature": "unsupported",
+            "topP": "unsupported",
+            "topK": "unsupported"
+          },
+          "pricingNote": "Input/output pricing is tiered by prompt length; use an appropriate tier table rather than one flat rate.",
+          "sourceIds": ["ANTHROPIC-PRICE", "ANTHROPIC-LEGACY"]
+        }
+      ],
+      "sharedNotes": [
+        "Do not expose fixed thinking.budget_tokens for Claude 4.7+ models; the legacy mode is unsupported on these models.",
+        "Adaptive effort is guidance, not a deterministic allocation of reasoning tokens.",
+        "Tool calls and multi-turn agent loops are multiple requests and must be priced at the task level."
+      ]
+    },
+    {
+      "id": "google",
+      "displayName": "Google",
+      "apiSurface": "Gemini Developer API",
+      "models": [
+        {
+          "id": "gemini-4-carbon",
+          "displayName": "Gemini 4 Carbon",
+          "contextWindowTokens": 1048576,
+          "maxOutputTokens": 65536,
+          "maxOutputTokensLongDecode": 1048576,
+          "reasoning": {
+            "mode": "thinking_level",
+            "supportedValues": ["low", "medium", "high"]
+          },
+          "sampling": {
+            "temperature": "not_verified_model_specific",
+            "topP": "not_verified_model_specific"
+          },
+          "tools": ["code_execution", "computer_use", "file_search", "function_calling", "google_search_grounding", "google_maps_grounding", "url_context"],
+          "caching": "implicit_only",
+          "sourceIds": ["GEMINI-CARBON", "GEMINI-THINK", "GEMINI-PRICE"]
+        },
+        {
+          "id": "gemini-4-argon",
+          "displayName": "Gemini 4 Argon",
+          "contextWindowTokens": 1048576,
+          "maxOutputTokens": 65536,
+          "maxOutputTokensLongDecode": 1048576,
+          "reasoning": {
+            "mode": "thinking_level",
+            "supportedValues": ["low", "medium", "high"]
+          },
+          "sampling": {
+            "temperature": "not_verified_model_specific",
+            "topP": "not_verified_model_specific"
+          },
+          "tools": ["code_execution", "computer_use", "file_search", "function_calling", "google_search_grounding", "google_maps_grounding", "url_context"],
+          "caching": "implicit_only",
+          "sourceIds": ["GEMINI-ARGON", "GEMINI-THINK", "GEMINI-PRICE"]
+        }
+      ],
+      "sharedNotes": [
+        "Gemini 4 uses thinking_level; do not send thinking_budget.",
+        "The synchronous output ceiling differs from long-decode capability.",
+        "Grounding may invoke multiple Search queries per customer request and incur tool charges."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "snapshotDate": "2026-12-01",
+  "currency": "USD",
+  "unit": "per_1m_tokens",
+  "tier": "standard",
+  "disclaimer": "Research snapshot, not a live quote. Re-check provider source pages before displaying or using these rates. Do not mix standard rates with batch, flex, priority, fast, regional or other processing tiers.",
+  "prices": [
+    {
+      "provider": "openai",
+      "modelId": "gpt-6.2-astra",
+      "input": 8.0,
+      "output": 40.0,
+      "cachedInput": 0.4,
+      "cacheWrite30m": 10.0,
+      "cacheWrite12h": 20.0,
+      "effectiveFrom": null,
+      "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+      "notes": "Standard tier. Price table lists the corresponding rates per million tokens."
+    },
+    {
+      "provider": "openai",
+      "modelId": "gpt-6.2-sol",
+      "input": 2.0,
+      "output": 10.0,
+      "cachedInput": 0.1,
+      "cacheWrite30m": 2.5,
+      "cacheWrite12h": 5.0,
+      "effectiveFrom": null,
+      "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+      "notes": "Standard tier. Price table lists the corresponding rates per million tokens."
+    },
+    {
+      "provider": "anthropic",
+      "modelId": "claude-opus-5-5",
+      "input": 4.0,
+      "output": 20.0,
+      "cacheRead": 0.2,
+      "cacheWrite5m": 5.0,
+      "cacheWrite1h": 8.0,
+      "effectiveFrom": null,
+      "sourceUrl": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
+      "notes": "Standard listed token rates. Batch API has a separate 50% discount for input and output; do not apply it to Standard estimates."
+    },
+    {
+      "provider": "anthropic",
+      "modelId": "claude-sonnet-5-5",
+      "input": 2.0,
+      "output": 10.0,
+      "cacheRead": 0.1,
+      "cacheWrite5m": 2.5,
+      "cacheWrite1h": 4.0,
+      "effectiveFrom": null,
+      "sourceUrl": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
+      "notes": "Standard listed token rates. Batch API has a separate 50% discount for input and output; do not apply it to Standard estimates."
+    },
+    {
+      "provider": "google",
+      "modelId": "gemini-4-carbon",
+      "input": 4.0,
+      "output": 20.0,
+      "cachedInput": 0.2,
+      "effectiveFrom": "2026-12-01",
+      "sourceUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon",
+      "notes": "Standard paid tier. Implicit caching only. Pricing page states every processed token, including thinking tokens and internal tool system instructions/function declarations when grounding, is billed."
+    },
+    {
+      "provider": "google",
+      "modelId": "gemini-4-argon",
+      "input": 4.0,
+      "output": 20.0,
+      "cachedInput": 0.2,
+      "effectiveFrom": "2026-12-01",
+      "sourceUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-4-argon",
+      "notes": "Standard paid tier. Implicit caching only. Pricing page states every processed token, including thinking tokens and internal tool system instructions/function declarations when grounding, is billed."
+    }
+  ],
+  "excludedFromThisSnapshot": [
+    "tool / grounding charges not expressed as token prices",
+    "retrieval embedding and storage charges",
+    "cache storage duration charges where applicable",
+    "batch, flex, priority, fast, ultrafast and regional surcharges or discounts",
+    "long-context prompt tiers and modality-specific rates where applicable",
+    "volume discounts and negotiated enterprise rates"
+  ]
+}

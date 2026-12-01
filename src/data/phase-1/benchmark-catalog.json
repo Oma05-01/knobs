@@ -1,0 +1,168 @@
+{
+  "researchSnapshot": "2026-12-01",
+  "note": "This is a source and benchmark selection catalogue, not a collection of model scores.",
+  "benchmarks": [
+    {
+      "id": "artificial-analysis-intelligence-index-v5",
+      "publisher": "Artificial Analysis",
+      "category": [
+        "composite",
+        "knowledge_work",
+        "coding",
+        "science",
+        "general"
+      ],
+      "use": "External high-level composite and cross-model comparison.",
+      "caveats": [
+        "Composite score is source-defined, not a universal intelligence unit.",
+        "Preserve index version and model configuration; v5 uses a majority private/held-out evaluation share."
+      ],
+      "url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5"
+    },
+    {
+      "id": "epoch-capabilities-index",
+      "publisher": "Epoch AI",
+      "category": [
+        "composite",
+        "general_capability"
+      ],
+      "use": "Track capability trend with uncertainty; inspect underlying benchmark results where possible.",
+      "caveats": [
+        "Composite index methodology can change; retain version/date.",
+        "Benchmark settings, prompting and contamination risks affect interpretation."
+      ],
+      "url": "https://epoch.ai/benchmarks"
+    },
+    {
+      "id": "helm-capabilities",
+      "publisher": "Stanford CRFM",
+      "category": [
+        "general_capability",
+        "multi_scenario"
+      ],
+      "use": "Transparent, prompt-level evaluations and reproducible scenarios.",
+      "caveats": [
+        "Use named scenario/metric rather than treating the aggregate mean as a complete score."
+      ],
+      "url": "https://crfm.stanford.edu/helm/capabilities/latest/"
+    },
+    {
+      "id": "gpqa-diamond",
+      "publisher": "GPQA benchmark authors / reported evaluation sources",
+      "category": [
+        "science",
+        "reasoning"
+      ],
+      "use": "Graduate-level science question answering.",
+      "caveats": [
+        "Record split/version, prompt format, tools, reasoning setting and scoring method."
+      ],
+      "url": "https://epoch.ai/benchmarks"
+    },
+    {
+      "id": "frontiermath",
+      "publisher": "Epoch AI",
+      "category": [
+        "mathematics",
+        "hard_reasoning"
+      ],
+      "use": "Very challenging mathematical problem solving.",
+      "caveats": [
+        "Check public/private split and exact release version; sample size may be small."
+      ],
+      "url": "https://epoch.ai/benchmarks"
+    },
+    {
+      "id": "hle-diamond",
+      "publisher": "Humanity's Last Exam / Artificial Analysis v5 implementation",
+      "category": [
+        "knowledge",
+        "reasoning"
+      ],
+      "use": "Difficult cross-domain knowledge and reasoning evaluation.",
+      "caveats": [
+        "Use the specific HLE-Diamond source implementation and version, not an unqualified HLE score."
+      ],
+      "url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5"
+    },
+    {
+      "id": "frontiercode-2",
+      "publisher": "Cognition / Artificial Analysis Index v5",
+      "category": [
+        "coding",
+        "software_engineering"
+      ],
+      "use": "Real-world coding tasks graded on whether maintainers would merge changes.",
+      "caveats": [
+        "Agent scaffold and execution environment are part of the measured system."
+      ],
+      "url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5"
+    },
+    {
+      "id": "terminal-bench-4",
+      "publisher": "Terminal-Bench",
+      "category": [
+        "coding",
+        "agentic_work"
+      ],
+      "use": "Terminal-based agent work with resolution, token and cost metrics.",
+      "caveats": [
+        "Record agent harness, tools, effort, budget, retries and cost; not model-only performance."
+      ],
+      "url": "https://www.tbench.ai/?version=4.0"
+    },
+    {
+      "id": "metr-time-horizon-1-1",
+      "publisher": "METR",
+      "category": [
+        "agentic_work",
+        "task_duration"
+      ],
+      "use": "Estimate task duration at specified agent success reliability.",
+      "caveats": [
+        "System/scaffold-level measure, not pure model intelligence.",
+        "Public page last updated 2026-09-08 and marked no longer actively updated."
+      ],
+      "url": "https://metr.org/time-horizons/"
+    },
+    {
+      "id": "ruler",
+      "publisher": "RULER benchmark authors",
+      "category": [
+        "long_context",
+        "retrieval"
+      ],
+      "use": "Evaluate model context utilization across long-context task types.",
+      "caveats": [
+        "Keep context length and answer evidence position as explicit independent variables."
+      ],
+      "url": "https://arxiv.org/abs/2404.06654"
+    },
+    {
+      "id": "lost-in-the-middle-protocol",
+      "publisher": "Liu et al., TACL 2024",
+      "category": [
+        "long_context",
+        "position_sensitivity"
+      ],
+      "use": "Position-controlled long-context QA and key-value retrieval protocol.",
+      "caveats": [
+        "This is a research finding/protocol, not a single leaderboard score."
+      ],
+      "url": "https://aclanthology.org/2024.tacl-1.9/"
+    },
+    {
+      "id": "swe-bench-verified",
+      "publisher": "SWE-bench / Epoch AI review",
+      "category": [
+        "coding",
+        "historical_only"
+      ],
+      "use": "Do not use as the primary current frontier coding metric.",
+      "caveats": [
+        "Epoch AI review labels it Flawed due to contamination and test issues; retain only for historical context with a warning."
+      ],
+      "url": "https://epoch.ai/benchmarks/swe-bench-verified/review"
+    }
+  ]
+}

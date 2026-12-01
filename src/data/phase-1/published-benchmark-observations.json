@@ -1,0 +1,76 @@
+{
+  "researchSnapshot": "2026-12-01",
+  "observations": [
+    {
+      "id": "aa-v5-claude-opus-5-5-max",
+      "publisher": "Artificial Analysis",
+      "benchmarkId": "artificial-analysis-intelligence-index-v5",
+      "benchmarkVersion": "v5",
+      "modelNameAsReported": "Claude Opus 5.5",
+      "modelId": "claude-opus-5-5",
+      "configurationAsReported": "max",
+      "score": 58,
+      "scoreUnit": "index_points_0_100",
+      "category": "composite",
+      "publishedAt": "2026-10-27",
+      "sourceUrl": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5",
+      "evidenceLabel": "published_benchmark",
+      "notes": "Use the publisher's own index name and version. Not interchangeable with an IQ score or Knobs experiment."
+    },
+    {
+      "id": "aa-v5-gpt-6-astra-max",
+      "publisher": "Artificial Analysis",
+      "benchmarkId": "artificial-analysis-intelligence-index-v5",
+      "benchmarkVersion": "v5",
+      "modelNameAsReported": "GPT-6 Astra",
+      "modelId": "gpt-6-astra",
+      "configurationAsReported": "max",
+      "score": 57,
+      "scoreUnit": "index_points_0_100",
+      "category": "composite",
+      "publishedAt": "2026-10-27",
+      "sourceUrl": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5",
+      "evidenceLabel": "published_benchmark",
+      "notes": "This is GPT-6 Astra, not GPT-6.2 Astra. Keep exact model identity; do not attach the score to a similarly named model."
+    },
+    {
+      "id": "aa-v5-gpt-6-1-sol-max",
+      "publisher": "Artificial Analysis",
+      "benchmarkId": "artificial-analysis-intelligence-index-v5",
+      "benchmarkVersion": "v5",
+      "modelNameAsReported": "GPT-6.1 Sol",
+      "modelId": "gpt-6.1-sol",
+      "configurationAsReported": "max",
+      "score": 55,
+      "scoreUnit": "index_points_0_100",
+      "category": "composite",
+      "publishedAt": "2026-10-27",
+      "sourceUrl": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5",
+      "evidenceLabel": "published_benchmark",
+      "notes": "Preserve the exact model version and max-effort configuration."
+    },
+    {
+      "id": "aa-v5-gemini-4-argon-high",
+      "publisher": "Artificial Analysis",
+      "benchmarkId": "artificial-analysis-intelligence-index-v5",
+      "benchmarkVersion": "v5",
+      "modelNameAsReported": "Gemini 4 Argon",
+      "modelId": "gemini-4-argon",
+      "configurationAsReported": "high",
+      "score": 50,
+      "scoreUnit": "index_points_0_100",
+      "category": "composite",
+      "publishedAt": "2026-10-27",
+      "sourceUrl": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5",
+      "evidenceLabel": "published_benchmark",
+      "notes": "The article reports Gemini 4 Argon at high effort. This result is not directly configuration-matched to max-effort entries above."
+    }
+  ],
+  "displayRules": [
+    "Label every point as an Artificial Analysis Intelligence Index v5 observation.",
+    "Preserve the reported model name and configuration exactly.",
+    "Do not combine different index versions in the same ranking without an explicit version label.",
+    "Do not imply that a knob change changes this published score.",
+    "The Gemini 4 Argon point is reported at high effort while some other listed points are max effort; show this comparability caveat."
+  ]
+}
