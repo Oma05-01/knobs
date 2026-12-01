@@ -1,0 +1,117 @@
+[
+  {
+    "id": "openai-model-catalog",
+    "providerId": "openai",
+    "sourceType": "model_catalog",
+    "title": "OpenAI API models",
+    "url": "https://developers.openai.com/api/docs/models",
+    "verifiedAt": "2026-12-01"
+  },
+  {
+    "id": "openai-gpt62-astra-model",
+    "providerId": "openai",
+    "sourceType": "model_reference",
+    "title": "GPT-6.2 Astra model reference",
+    "url": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+    "verifiedAt": "2026-12-01"
+  },
+  {
+    "id": "openai-gpt62-sol-model",
+    "providerId": "openai",
+    "sourceType": "model_reference",
+    "title": "GPT-6.2 Sol model reference",
+    "url": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "verifiedAt": "2026-12-01"
+  },
+  {
+    "id": "openai-reasoning-guide",
+    "providerId": "openai",
+    "sourceType": "reasoning_reference",
+    "title": "OpenAI reasoning models guide",
+    "url": "https://developers.openai.com/api/docs/guides/reasoning",
+    "verifiedAt": "2026-12-01",
+    "notes": "Documents reasoning effort values, reasoning modes, tool-calling limitations and reasoning token billing."
+  },
+  {
+    "id": "openai-gpt62-migration",
+    "providerId": "openai",
+    "sourceType": "migration_reference",
+    "title": "Migrating to GPT-6.2 Astra and Sol",
+    "url": "https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.2-astra",
+    "verifiedAt": "2026-12-01",
+    "notes": "Documents model-specific unsupported request parameters."
+  },
+  {
+    "id": "openai-pricing",
+    "providerId": "openai",
+    "sourceType": "pricing_reference",
+    "title": "OpenAI API pricing",
+    "url": "https://developers.openai.com/api/docs/pricing",
+    "verifiedAt": "2026-12-01"
+  },
+  {
+    "id": "anthropic-model-status",
+    "providerId": "anthropic",
+    "sourceType": "model_catalog",
+    "title": "Claude model deprecations and lifecycle status",
+    "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+    "verifiedAt": "2026-12-01"
+  },
+  {
+    "id": "anthropic-opus55-model",
+    "providerId": "anthropic",
+    "sourceType": "model_reference",
+    "title": "Claude Opus 5.5 model overview",
+    "url": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
+    "verifiedAt": "2026-12-01"
+  },
+  {
+    "id": "anthropic-sonnet55-model",
+    "providerId": "anthropic",
+    "sourceType": "model_reference",
+    "title": "Claude Sonnet 5.5 model overview",
+    "url": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
+    "verifiedAt": "2026-12-01"
+  },
+  {
+    "id": "anthropic-effort-guide",
+    "providerId": "anthropic",
+    "sourceType": "reasoning_reference",
+    "title": "Claude effort guide",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+    "verifiedAt": "2026-12-01",
+    "notes": "Documents five effort levels and the per-model defaults for Opus 5.5 and Sonnet 5.5."
+  },
+  {
+    "id": "google-carbon-model",
+    "providerId": "google",
+    "sourceType": "model_reference",
+    "title": "Gemini 4 Carbon model reference",
+    "url": "https://aistudio.google.com/docs/models/gemini-4-carbon",
+    "verifiedAt": "2026-12-01"
+  },
+  {
+    "id": "google-argon-model",
+    "providerId": "google",
+    "sourceType": "model_reference",
+    "title": "Gemini 4 Argon model reference",
+    "url": "https://aistudio.google.com/docs/models/gemini-4-argon",
+    "verifiedAt": "2026-12-01"
+  },
+  {
+    "id": "google-thinking-guide",
+    "providerId": "google",
+    "sourceType": "reasoning_reference",
+    "title": "Gemini thinking configuration",
+    "url": "https://aistudio.google.com/docs/thinking",
+    "verifiedAt": "2026-12-01"
+  },
+  {
+    "id": "google-pricing",
+    "providerId": "google",
+    "sourceType": "pricing_reference",
+    "title": "Gemini Developer API pricing",
+    "url": "https://aistudio.google.com/docs/pricing",
+    "verifiedAt": "2026-12-01"
+  }
+]

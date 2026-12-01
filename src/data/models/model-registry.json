@@ -1,0 +1,357 @@
+{
+  "schemaVersion": 1,
+  "snapshotDate": "2026-12-01",
+  "providers": [
+    {
+      "id": "openai",
+      "displayName": "OpenAI",
+      "documentationUrl": "https://developers.openai.com/api/docs/models",
+      "recommendedApiSurface": "responses",
+      "models": [
+        {
+          "id": "gpt-6.2-astra",
+          "displayName": "GPT-6.2 Astra",
+          "lifecycle": "active",
+          "apiSurfaces": ["responses", "chat_completions"],
+          "contextWindowTokens": 1050000,
+          "maxInputTokens": 922000,
+          "maxOutputTokens": 128000,
+          "inputModalities": ["text", "image"],
+          "outputModalities": ["text"],
+          "reasoning": {
+            "type": "effort",
+            "requestPath": "reasoning.effort",
+            "levels": ["low", "medium", "high", "xhigh", "max"],
+            "defaultLevel": null,
+            "modeRequestPath": "reasoning.mode",
+            "modes": ["standard", "pro"],
+            "defaultMode": "standard",
+            "thinkingBehavior": "adaptive_reasoning",
+            "notes": [
+              "The API rejects the none reasoning-effort value.",
+              "Reasoning mode (standard/pro) and reasoning effort are independent controls.",
+              "Tool/function calling requires the Responses API."
+            ]
+          },
+          "sampling": {
+            "temperature": {
+              "status": "unsupported",
+              "sourceIds": ["openai-gpt62-migration"],
+              "notes": ["Omit temperature when calling this model."]
+            },
+            "topP": {
+              "status": "unsupported",
+              "sourceIds": ["openai-gpt62-migration"],
+              "notes": ["Omit top_p when calling this model."]
+            },
+            "topK": {
+              "status": "unknown",
+              "sourceIds": [],
+              "notes": ["Not verified for this registry snapshot."]
+            }
+          },
+          "tools": ["functions", "web_search", "file_search", "computer_use"],
+          "caching": "implicit_and_explicit",
+          "pricingKey": "openai:gpt-6.2-astra:standard",
+          "sourceIds": [
+            "openai-model-catalog",
+            "openai-gpt62-astra-model",
+            "openai-reasoning-guide",
+            "openai-gpt62-migration",
+            "openai-pricing"
+          ],
+          "notes": [
+            "Context window and max input are separate published limits.",
+            "Pricing is linked by pricingKey; do not duplicate rates in this registry."
+          ]
+        },
+        {
+          "id": "gpt-6.2-sol",
+          "displayName": "GPT-6.2 Sol",
+          "lifecycle": "active",
+          "apiSurfaces": ["responses", "chat_completions"],
+          "contextWindowTokens": 1050000,
+          "maxInputTokens": 922000,
+          "maxOutputTokens": 128000,
+          "inputModalities": ["text", "image"],
+          "outputModalities": ["text"],
+          "reasoning": {
+            "type": "effort",
+            "requestPath": "reasoning.effort",
+            "levels": ["low", "medium", "high", "xhigh", "max"],
+            "defaultLevel": null,
+            "modeRequestPath": "reasoning.mode",
+            "modes": ["standard", "pro"],
+            "defaultMode": "standard",
+            "thinkingBehavior": "adaptive_reasoning",
+            "notes": [
+              "The API rejects the none reasoning-effort value.",
+              "Reasoning mode (standard/pro) and reasoning effort are independent controls.",
+              "Tool/function calling requires the Responses API."
+            ]
+          },
+          "sampling": {
+            "temperature": {
+              "status": "unsupported",
+              "sourceIds": ["openai-gpt62-migration"],
+              "notes": ["Omit temperature when calling this model."]
+            },
+            "topP": {
+              "status": "unsupported",
+              "sourceIds": ["openai-gpt62-migration"],
+              "notes": ["Omit top_p when calling this model."]
+            },
+            "topK": {
+              "status": "unknown",
+              "sourceIds": [],
+              "notes": ["Not verified for this registry snapshot."]
+            }
+          },
+          "tools": ["functions", "web_search", "file_search", "computer_use"],
+          "caching": "implicit_and_explicit",
+          "pricingKey": "openai:gpt-6.2-sol:standard",
+          "sourceIds": [
+            "openai-model-catalog",
+            "openai-gpt62-sol-model",
+            "openai-reasoning-guide",
+            "openai-gpt62-migration",
+            "openai-pricing"
+          ],
+          "notes": [
+            "Context window and max input are separate published limits.",
+            "Pricing is linked by pricingKey; do not duplicate rates in this registry."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anthropic",
+      "displayName": "Anthropic",
+      "documentationUrl": "https://platform.claude.com/docs/en/models/overview",
+      "recommendedApiSurface": "messages",
+      "models": [
+        {
+          "id": "claude-opus-5-5",
+          "displayName": "Claude Opus 5.5",
+          "lifecycle": "active",
+          "apiSurfaces": ["messages"],
+          "contextWindowTokens": 1000000,
+          "maxInputTokens": null,
+          "maxOutputTokens": 128000,
+          "inputModalities": ["text", "image"],
+          "outputModalities": ["text"],
+          "reasoning": {
+            "type": "effort",
+            "requestPath": "output_config.effort",
+            "levels": ["low", "medium", "high", "xhigh", "max"],
+            "defaultLevel": "medium",
+            "thinkingBehavior": "adaptive_always_on",
+            "notes": [
+              "Adaptive thinking is always on and cannot be disabled for this model.",
+              "Effort is a behavioral control, not a deterministic token budget."
+            ]
+          },
+          "sampling": {
+            "temperature": {
+              "status": "unknown",
+              "sourceIds": [],
+              "notes": ["Model-specific support was not verified; do not expose the control yet."]
+            },
+            "topP": {
+              "status": "unknown",
+              "sourceIds": [],
+              "notes": ["Model-specific support was not verified; do not expose the control yet."]
+            },
+            "topK": {
+              "status": "unknown",
+              "sourceIds": [],
+              "notes": ["Model-specific support was not verified; do not expose the control yet."]
+            }
+          },
+          "tools": ["tool_use"],
+          "caching": "implicit_and_explicit",
+          "pricingKey": "anthropic:claude-opus-5-5:standard",
+          "sourceIds": [
+            "anthropic-model-status",
+            "anthropic-opus55-model",
+            "anthropic-effort-guide"
+          ],
+          "notes": ["The Messages API max output is 128K; Batch API limits are a separate surface."]
+        },
+        {
+          "id": "claude-sonnet-5-5",
+          "displayName": "Claude Sonnet 5.5",
+          "lifecycle": "active",
+          "apiSurfaces": ["messages"],
+          "contextWindowTokens": 1000000,
+          "maxInputTokens": null,
+          "maxOutputTokens": 128000,
+          "inputModalities": ["text", "image"],
+          "outputModalities": ["text"],
+          "reasoning": {
+            "type": "effort",
+            "requestPath": "output_config.effort",
+            "levels": ["low", "medium", "high", "xhigh", "max"],
+            "defaultLevel": "high",
+            "thinkingBehavior": "adaptive_on_by_default",
+            "notes": [
+              "Adaptive thinking is on by default.",
+              "The between_tools thinking mode changes up-front thinking behavior; it is not a numeric reasoning-token budget.",
+              "Effort levels are calibrated per model and should not be compared as equal token allocations."
+            ]
+          },
+          "sampling": {
+            "temperature": {
+              "status": "unsupported",
+              "sourceIds": ["anthropic-sonnet55-model"],
+              "notes": ["Setting temperature returns a 400 error."]
+            },
+            "topP": {
+              "status": "unsupported",
+              "sourceIds": ["anthropic-sonnet55-model"],
+              "notes": ["Setting top_p returns a 400 error."]
+            },
+            "topK": {
+              "status": "unsupported",
+              "sourceIds": ["anthropic-sonnet55-model"],
+              "notes": ["Setting top_k returns a 400 error."]
+            }
+          },
+          "tools": ["tool_use"],
+          "caching": "implicit_and_explicit",
+          "pricingKey": "anthropic:claude-sonnet-5-5:standard",
+          "sourceIds": [
+            "anthropic-model-status",
+            "anthropic-sonnet55-model",
+            "anthropic-effort-guide"
+          ],
+          "notes": ["The Messages API max output is 128K; Batch API limits are a separate surface."]
+        }
+      ]
+    },
+    {
+      "id": "google",
+      "displayName": "Google",
+      "documentationUrl": "https://aistudio.google.com/docs",
+      "recommendedApiSurface": "interactions",
+      "models": [
+        {
+          "id": "gemini-4-carbon",
+          "displayName": "Gemini 4 Carbon",
+          "lifecycle": "active",
+          "apiSurfaces": ["interactions"],
+          "contextWindowTokens": 1048576,
+          "maxInputTokens": null,
+          "maxOutputTokens": 65536,
+          "longDecodeMaxOutputTokens": 1048576,
+          "inputModalities": ["text", "image", "audio", "video", "pdf"],
+          "outputModalities": ["text"],
+          "reasoning": {
+            "type": "thinking_level",
+            "requestPath": "generation_config.thinking_level",
+            "levels": ["low", "medium", "high"],
+            "defaultLevel": null,
+            "thinkingBehavior": "thinking_level_controlled",
+            "notes": ["The synchronous output cap is 65,536; long decode is a separate capability up to 1,048,576 tokens."]
+          },
+          "sampling": {
+            "temperature": {
+              "status": "unknown",
+              "sourceIds": [],
+              "notes": ["Model-specific support was not verified; do not expose the control yet."]
+            },
+            "topP": {
+              "status": "unknown",
+              "sourceIds": [],
+              "notes": ["Model-specific support was not verified; do not expose the control yet."]
+            },
+            "topK": {
+              "status": "unknown",
+              "sourceIds": [],
+              "notes": ["Model-specific support was not verified; do not expose the control yet."]
+            }
+          },
+          "tools": [
+            "code_execution",
+            "computer_use",
+            "file_search",
+            "function_calling",
+            "google_maps_grounding",
+            "google_search_grounding",
+            "tool_retrieval_preview",
+            "url_context"
+          ],
+          "caching": "implicit",
+          "pricingKey": "google:gemini-4-carbon:standard",
+          "sourceIds": [
+            "google-carbon-model",
+            "google-thinking-guide",
+            "google-pricing"
+          ],
+          "notes": [
+            "Context window is a unified input/output limit.",
+            "Thinking tokens are included in output-token billing for this model."
+          ]
+        },
+        {
+          "id": "gemini-4-argon",
+          "displayName": "Gemini 4 Argon",
+          "lifecycle": "active",
+          "apiSurfaces": ["interactions"],
+          "contextWindowTokens": 1048576,
+          "maxInputTokens": null,
+          "maxOutputTokens": 65536,
+          "longDecodeMaxOutputTokens": 1048576,
+          "inputModalities": ["text", "image", "audio", "video", "pdf"],
+          "outputModalities": ["text"],
+          "reasoning": {
+            "type": "thinking_level",
+            "requestPath": "generation_config.thinking_level",
+            "levels": ["low", "medium", "high"],
+            "defaultLevel": null,
+            "thinkingBehavior": "thinking_level_controlled",
+            "notes": ["The synchronous output cap is 65,536; long decode is a separate capability up to 1,048,576 tokens."]
+          },
+          "sampling": {
+            "temperature": {
+              "status": "unknown",
+              "sourceIds": [],
+              "notes": ["Model-specific support was not verified; do not expose the control yet."]
+            },
+            "topP": {
+              "status": "unknown",
+              "sourceIds": [],
+              "notes": ["Model-specific support was not verified; do not expose the control yet."]
+            },
+            "topK": {
+              "status": "unknown",
+              "sourceIds": [],
+              "notes": ["Model-specific support was not verified; do not expose the control yet."]
+            }
+          },
+          "tools": [
+            "code_execution",
+            "computer_use",
+            "file_search",
+            "function_calling",
+            "google_maps_grounding",
+            "google_search_grounding",
+            "tool_retrieval_preview",
+            "url_context"
+          ],
+          "caching": "implicit",
+          "pricingKey": "google:gemini-4-argon:standard",
+          "sourceIds": [
+            "google-argon-model",
+            "google-thinking-guide",
+            "google-pricing"
+          ],
+          "notes": [
+            "Context window is a unified input/output limit.",
+            "Thinking tokens are included in output-token billing for this model."
+          ]
+        }
+      ]
+    }
+  ]
+}

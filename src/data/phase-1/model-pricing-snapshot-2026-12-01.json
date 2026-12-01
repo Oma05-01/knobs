@@ -59,9 +59,9 @@
       "input": 4.0,
       "output": 20.0,
       "cachedInput": 0.2,
-      "effectiveFrom": "2026-12-01",
+      "effectiveFrom": null,
       "sourceUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon",
-      "notes": "Standard paid tier. Implicit caching only. Pricing page states every processed token, including thinking tokens and internal tool system instructions/function declarations when grounding, is billed."
+      "notes": "Standard paid tier. Implicit caching only. Pricing page states every processed token, including thinking tokens and internal tool system instructions/function declarations when grounding, is billed. Pricing was verified on the snapshot date; the provider page does not establish a separate effective-from date."
     },
     {
       "provider": "google",
@@ -69,9 +69,9 @@
       "input": 4.0,
       "output": 20.0,
       "cachedInput": 0.2,
-      "effectiveFrom": "2026-12-01",
+      "effectiveFrom": null,
       "sourceUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-4-argon",
-      "notes": "Standard paid tier. Implicit caching only. Pricing page states every processed token, including thinking tokens and internal tool system instructions/function declarations when grounding, is billed."
+      "notes": "Standard paid tier. Implicit caching only. Pricing page states every processed token, including thinking tokens and internal tool system instructions/function declarations when grounding, is billed. Pricing was verified on the snapshot date; the provider page does not establish a separate effective-from date."
     }
   ],
   "excludedFromThisSnapshot": [
