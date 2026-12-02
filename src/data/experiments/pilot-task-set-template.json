@@ -1,0 +1,38 @@
+{
+  "id": "knobs-original-pilot",
+  "version": "0.1.0",
+  "title": "Knobs original controlled-evaluation pilot",
+  "status": "template",
+  "description": "Manifest template for original or appropriately licensed tasks. This file intentionally contains no benchmark prompt text and no completed task records.",
+  "authoredTaskCount": 0,
+  "taskContentPolicy": "original_or_licensed_only",
+  "strata": [
+    {
+      "id": "reasoning",
+      "label": "Multi-step reasoning",
+      "capabilityDimension": "reasoning",
+      "plannedTaskCount": null
+    },
+    {
+      "id": "mathematics",
+      "label": "Mathematical problem solving",
+      "capabilityDimension": "mathematics",
+      "plannedTaskCount": null
+    },
+    {
+      "id": "coding",
+      "label": "General software problem solving",
+      "capabilityDimension": "coding",
+      "plannedTaskCount": null
+    },
+    {
+      "id": "knowledge-retrieval",
+      "label": "Knowledge and retrieval-grounded answering",
+      "capabilityDimension": "knowledge",
+      "plannedTaskCount": null
+    }
+  ],
+  "taskRecords": [],
+  "contaminationDisclosure": "Tasks must be authored for Knobs or used under a compatible license and terms. Public benchmark reuse must disclose benchmark name, version, publication status and known contamination concerns. Do not assume that a newly written paraphrase is uncontaminated.",
+  "licenseAndTermsReviewed": false
+}

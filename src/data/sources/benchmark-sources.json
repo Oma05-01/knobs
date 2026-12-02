@@ -1,0 +1,200 @@
+[
+  {
+    "id": "aa-index-current",
+    "publisher": "Artificial Analysis",
+    "sourceType": "benchmark_leaderboard",
+    "title": "Artificial Analysis Intelligence Index v5.0.2",
+    "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index?stream=top",
+    "verifiedAt": "2026-12-01",
+    "notes": "Current page identifies nine constituent evaluations. Index version and composition must be retained with every observation."
+  },
+  {
+    "id": "aa-index-methodology",
+    "publisher": "Artificial Analysis",
+    "sourceType": "methodology",
+    "title": "Intelligence benchmarking methodology",
+    "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+    "verifiedAt": "2026-12-01",
+    "notes": "Use for constituent benchmark definitions, evaluation settings, and index-specific interpretation."
+  },
+  {
+    "id": "helm-capabilities-v1-10",
+    "publisher": "Stanford CRFM",
+    "sourceType": "benchmark_suite",
+    "title": "HELM Capabilities v1.10.0",
+    "url": "https://crfm.stanford.edu/helm/capabilities/v1.10.0/",
+    "verifiedAt": "2026-12-01",
+    "notes": "HELM provides prompt-level transparency and reproducibility across named scenarios."
+  },
+  {
+    "id": "helm-home",
+    "publisher": "Stanford CRFM",
+    "sourceType": "project_homepage",
+    "title": "Holistic Evaluation of Language Models",
+    "url": "https://crfm.stanford.edu/helm/",
+    "verifiedAt": "2026-12-01",
+    "notes": "Framework overview and other HELM leaderboards."
+  },
+  {
+    "id": "gpqa-original-paper",
+    "publisher": "GPQA authors",
+    "sourceType": "paper",
+    "title": "GPQA: A Graduate-Level Google-Proof Q&A Benchmark",
+    "url": "https://arxiv.org/abs/2311.12022",
+    "verifiedAt": "2026-12-01",
+    "notes": "Original benchmark paper."
+  },
+  {
+    "id": "gpqa-epoch-methodology",
+    "publisher": "Epoch AI",
+    "sourceType": "methodology",
+    "title": "GPQA Diamond methodology and results",
+    "url": "https://epoch.ai/benchmarks/gpqa-diamond",
+    "verifiedAt": "2026-12-01",
+    "notes": "Documents the 198-question Diamond subset, four-choice format, chance baseline, and answer parser details."
+  },
+  {
+    "id": "gpqa-epoch-review",
+    "publisher": "Epoch AI",
+    "sourceType": "benchmark_review",
+    "title": "GPQA Diamond benchmark review",
+    "url": "https://epoch.ai/benchmarks/gpqa-diamond/review",
+    "verifiedAt": "2026-12-01",
+    "notes": "Review discusses score interpretation and the gap between answer correctness and reasoning soundness."
+  },
+  {
+    "id": "mmlu-pro-neurips-paper",
+    "publisher": "NeurIPS 2024",
+    "sourceType": "paper",
+    "title": "MMLU-Pro: A More Robust and Challenging Multi-Task Language Understanding Benchmark",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/ad236edc564f3e3156e1b2feafb99a24-Abstract-Datasets_and_Benchmarks_Track.html",
+    "verifiedAt": "2026-12-01",
+    "notes": "Primary publication describing the ten-option format and reasoning-oriented updates."
+  },
+  {
+    "id": "frontiermath-epoch-overview",
+    "publisher": "Epoch AI",
+    "sourceType": "benchmark_homepage",
+    "title": "FrontierMath overview",
+    "url": "https://epoch.ai/frontiermath",
+    "verifiedAt": "2026-12-01",
+    "notes": "Describes Tiers 1-4, Open Problems, and FrontierMath Erdős."
+  },
+  {
+    "id": "frontiermath-tier4-methodology",
+    "publisher": "Epoch AI",
+    "sourceType": "methodology",
+    "title": "FrontierMath Tier 4 corrected release methodology",
+    "url": "https://epoch.ai/benchmarks/frontiermath-tier-4-v2",
+    "verifiedAt": "2026-12-01",
+    "notes": "Documents the June 12, 2026 correction, problem counts, tiers, and private-set scoring."
+  },
+  {
+    "id": "frontiermath-correction-context",
+    "publisher": "Our World in Data citing Epoch AI",
+    "sourceType": "methodology_note",
+    "title": "FrontierMath corrected-release comparability note",
+    "url": "https://ourworldindata.org/grapher/ai-frontiermath-over-time",
+    "verifiedAt": "2026-12-01",
+    "notes": "Explains that scores on the corrected June 2026 problem set are not comparable to scores on the earlier version."
+  },
+  {
+    "id": "terminal-bench-home",
+    "publisher": "Terminal-Bench",
+    "sourceType": "benchmark_leaderboard",
+    "title": "Terminal-Bench 4.1",
+    "url": "https://www.tbench.ai/",
+    "verifiedAt": "2026-12-01",
+    "notes": "Current page identifies Terminal-Bench 4.1 and shows resolution rates with 95% confidence intervals; model and agent are both reported."
+  },
+  {
+    "id": "terminal-bench-harbor-dataset",
+    "publisher": "Harbor Framework",
+    "sourceType": "dataset_card",
+    "title": "Terminal-Bench dataset on Harbor Hub",
+    "url": "https://hub.harborframework.com/orgs/terminal-bench/datasets/terminal-bench-2",
+    "verifiedAt": "2026-12-01",
+    "notes": "Dataset and execution harness metadata. Verify the exact dataset version before running comparisons."
+  },
+  {
+    "id": "swe-bench-pro-v2-scale",
+    "publisher": "Scale AI",
+    "sourceType": "benchmark_homepage",
+    "title": "SWE-Bench Pro V2",
+    "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=full",
+    "verifiedAt": "2026-12-01",
+    "notes": "September 22, 2026 update: 642 tasks across 11 repositories, removed 89 invalid tasks, disabled web tools in the model endpoint phase, regrades diffs in a pristine image, and applies a two-sided task gate."
+  },
+  {
+    "id": "swe-bench-pro-verified-audit",
+    "publisher": "Shanghai AI Laboratory research authors",
+    "sourceType": "research_audit",
+    "title": "SWE-Bench Pro Verified: A Reliable Benchmark for Software Engineering Agents",
+    "url": "https://arxiv.org/abs/2609.08149",
+    "verifiedAt": "2026-12-01",
+    "notes": "A September 2026 analysis of a Pro Verified variant reports reward-hacking and task-quality concerns. Do not silently assume it is an audit of the exact Scale AI V2 split."
+  },
+  {
+    "id": "osworld-2-official",
+    "publisher": "XLANG Lab and collaborators",
+    "sourceType": "benchmark_homepage",
+    "title": "OSWorld 2.0",
+    "url": "https://osworld-v2.xlang.ai/",
+    "verifiedAt": "2026-12-01",
+    "notes": "Official benchmark site: 108 long-horizon tasks, 31 self-hosted websites, and more than 250 average agent steps."
+  },
+  {
+    "id": "osworld-2-epoch-methodology",
+    "publisher": "Epoch AI",
+    "sourceType": "methodology",
+    "title": "OSWorld 2.0 benchmark review and methodology",
+    "url": "https://epoch.ai/benchmarks/osworld-2",
+    "verifiedAt": "2026-12-01",
+    "notes": "Defines binary full-task accuracy, partial checkpoint score, and the default 500-step budget."
+  },
+  {
+    "id": "metr-time-horizon-page",
+    "publisher": "METR",
+    "sourceType": "benchmark_methodology",
+    "title": "Task-Completion Time Horizons of Frontier AI Models",
+    "url": "https://metr.org/time-horizons/",
+    "verifiedAt": "2026-12-01",
+    "notes": "Time Horizon 1.1; page marked no longer actively updated, last updated September 8, 2026."
+  },
+  {
+    "id": "ruler-paper",
+    "publisher": "RULER paper authors",
+    "sourceType": "paper",
+    "title": "RULER: What's the Real Context Size of Your Long-Context Language Models?",
+    "url": "https://arxiv.org/abs/2404.06654",
+    "verifiedAt": "2026-12-01",
+    "notes": "Original paper; describes 13 configurations across retrieval, multi-hop tracing, and aggregation task families."
+  },
+  {
+    "id": "ruler-nvidia-repository",
+    "publisher": "NVIDIA",
+    "sourceType": "code_repository",
+    "title": "NVIDIA RULER implementation",
+    "url": "https://github.com/NVIDIA/RULER",
+    "verifiedAt": "2026-12-01",
+    "notes": "Implementation and configuration details; documentation explicitly cautions that synthetic tasks are not a replacement for realistic evaluation."
+  },
+  {
+    "id": "swe-bench-verified-epoch-review",
+    "publisher": "Epoch AI",
+    "sourceType": "benchmark_review",
+    "title": "SWE-bench Verified benchmark review",
+    "url": "https://epoch.ai/benchmarks/swe-bench-verified/review",
+    "verifiedAt": "2026-12-01",
+    "notes": "Epoch AI labels the benchmark flawed due to contamination and scoring/test issues."
+  },
+  {
+    "id": "swe-bench-verified-openai-audit",
+    "publisher": "OpenAI",
+    "sourceType": "benchmark_audit",
+    "title": "Why we no longer evaluate SWE-bench Verified",
+    "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
+    "verifiedAt": "2026-12-01",
+    "notes": "OpenAI reports benchmark contamination and test-quality concerns and recommends against using it as a current frontier coding measure."
+  }
+]

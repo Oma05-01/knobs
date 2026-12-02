@@ -1,0 +1,129 @@
+{
+  "id": "knobs-controlled-config-v1",
+  "version": "0.1.0",
+  "title": "Knobs controlled configuration experiment",
+  "status": "draft",
+  "design": "paired_single_factor",
+  "objective": "Estimate how one provider-supported inference configuration change affects task performance, latency, token usage and cost while holding the task set and other conditions constant.",
+  "hypothesis": "Changing the selected configuration factor may improve performance on some task strata, but the effect and its economic trade-offs must be measured rather than assumed.",
+  "unitOfAnalysis": "task_id",
+  "taskSet": {
+    "id": "knobs-original-pilot",
+    "version": "0.1.0",
+    "selection": "stratified",
+    "taskContentPolicy": "original_or_licensed_only",
+    "strata": [
+      {
+        "id": "reasoning",
+        "label": "Multi-step reasoning",
+        "capabilityDimension": "reasoning"
+      },
+      {
+        "id": "mathematics",
+        "label": "Mathematical problem solving",
+        "capabilityDimension": "mathematics"
+      },
+      {
+        "id": "coding",
+        "label": "General software problem solving",
+        "capabilityDimension": "coding"
+      },
+      {
+        "id": "knowledge-retrieval",
+        "label": "Knowledge and retrieval-grounded answering",
+        "capabilityDimension": "knowledge"
+      }
+    ]
+  },
+  "factors": [
+    {
+      "id": "reasoning_effort",
+      "label": "Reasoning effort",
+      "category": "reasoning",
+      "description": "A provider-specific reasoning configuration. Record the exact API parameter and value; labels such as low, medium and high are not assumed to be equivalent across providers.",
+      "values": ["medium", "high"],
+      "providerSpecific": true
+    }
+  ],
+  "conditions": [
+    {
+      "id": "control-medium",
+      "label": "Control: medium reasoning effort",
+      "factorValues": {
+        "reasoning_effort": "medium"
+      }
+    },
+    {
+      "id": "treatment-high",
+      "label": "Treatment: high reasoning effort",
+      "factorValues": {
+        "reasoning_effort": "high"
+      }
+    }
+  ],
+  "controls": {
+    "sameTaskIdsAcrossConditions": true,
+    "samePromptTemplateVersion": true,
+    "sameScorerVersion": true,
+    "sameModelWithinSingleFactorStudy": true,
+    "holdOtherFactorsConstant": true,
+    "recordResolvedModelId": true,
+    "recordProviderApiSurface": true,
+    "fixedSystemPromptHash": true
+  },
+  "execution": {
+    "randomizeConditionOrderPerTask": true,
+    "interleaveConditions": true,
+    "repetitionsPerTaskCondition": 3,
+    "maxConcurrentRequests": 1,
+    "retryProviderErrors": true,
+    "retryTaskFailures": false,
+    "retryLimit": 2,
+    "stopOnBudgetLimit": true,
+    "maxBudgetUsd": 10
+  },
+  "scoring": {
+    "primaryMetric": "task_success_rate",
+    "scorerType": "rule_based",
+    "scorerVersion": "knobs-scorers-0.1.0",
+    "blindHumanReview": true,
+    "llmJudgeMayBeSolePrimaryScorer": false,
+    "adjudicateAmbiguousResults": true
+  },
+  "statistics": {
+    "confidenceLevel": 0.95,
+    "binaryProportionInterval": "wilson_score",
+    "pairedConditionComparison": "paired_bootstrap_by_task",
+    "bootstrapResamples": 10000,
+    "clusterUnit": "task_id",
+    "sampleSizeRule": "pilot_then_precision_or_power_plan"
+  },
+  "telemetry": {
+    "captureInputTokens": true,
+    "captureOutputTokens": true,
+    "captureReasoningTokensWhenAvailable": true,
+    "captureCachedTokensWhenAvailable": true,
+    "captureProviderReportedCostWhenAvailable": true,
+    "capturePricingSnapshotId": true,
+    "captureTimeToFirstToken": true,
+    "captureTotalLatency": true,
+    "captureProviderRequestId": true,
+    "captureRequestedAndResolvedModelIds": true
+  },
+  "dataHandling": {
+    "rawPromptStorage": "not_in_registry",
+    "rawOutputStorage": "not_in_registry",
+    "prohibitSensitivePersonalData": true,
+    "preserveTaskAndScorerVersions": true,
+    "recordBenchmarkContaminationRisk": true
+  },
+  "references": [
+    "https://inspect.aisi.org.uk/tasks",
+    "https://inspect.aisi.org.uk/scorers",
+    "https://metr.org/time-horizons/",
+    "https://metr.org/notes/2026-03-20-impact-of-modelling-assumptions-on-time-horizon-results/",
+    "https://crfm.stanford.edu/2022/11/17/helm",
+    "https://arxiv.org/abs/2107.03374",
+    "https://aclanthology.org/2026.gem-main.50/"
+  ]
+}
