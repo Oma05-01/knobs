@@ -1,6 +1,12 @@
 import { create } from "zustand";
 import { getModelById } from "../engines/model-registry";
-import { ModelCompatibilityRequestSchema } from "../types/model-configuration";
+import { resolveModelCompatibility } from "../engines/model-compatibility";
+import {
+  ModelCompatibilityRequestSchema,
+  type CompatibilityIssue,
+  type ModelCompatibilityResolution,
+} from "../types/model-configuration";
+import { ShareableStudioConfigurationSchema } from "../types/shareable-scenario";
 import {
   StudioUsageEstimateSchema,
   type StudioConfiguration,
@@ -45,13 +51,15 @@ export interface StudioStoreState {
   setReasoningMode: (value: string | undefined) => void;
   setEstimatedUsage: (patch: Partial<StudioUsageEstimate>) => void;
   setRequestsPerMonth: (value: number) => void;
+  applySharedConfiguration: (input: unknown) => ModelCompatibilityResolution;
   reset: () => void;
 }
 
 /**
  * Shared, in-memory Studio state. Derived capability/compatibility/cost values
  * are computed by studio-engine.ts rather than duplicated in this store.
- * URL serialization is intentionally left to Phase 2.5.
+ * Shared URL parsing is handled by scenario-serialization.ts; this action
+ * revalidates a decoded configuration against the recipient's local usage.
  */
 export const useStudioStore = create<StudioStoreState>((set, get) => ({
   configuration: createConfiguration(DEFAULT_STUDIO_MODEL_ID),
@@ -137,6 +145,30 @@ export const useStudioStore = create<StudioStoreState>((set, get) => ({
       throw new RangeError("requestsPerMonth must be a positive integer.");
     }
     set({ requestsPerMonth: value });
+  },
+
+  applySharedConfiguration: (input) => {
+    const parsed = ShareableStudioConfigurationSchema.safeParse(input);
+    if (!parsed.success) {
+      const issues: CompatibilityIssue[] = parsed.error.issues.map((issue) => ({
+        code: "invalid_configuration",
+        field: issue.path.join(".") || "configuration",
+        message: issue.message,
+      }));
+      return { ok: false, issues };
+    }
+
+    const current = get();
+    const nextConfiguration = ModelCompatibilityRequestSchema.parse({
+      ...parsed.data,
+      // Workload assumptions are local and are never overwritten by a share URL.
+      inputTokensEstimate: current.configuration.inputTokensEstimate,
+    });
+    const compatibility = resolveModelCompatibility(nextConfiguration);
+    if (!compatibility.ok) return compatibility;
+
+    set({ configuration: nextConfiguration });
+    return compatibility;
   },
 
   reset: () => set({
