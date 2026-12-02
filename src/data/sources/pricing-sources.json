@@ -1,0 +1,26 @@
+[
+  {
+    "id": "openai-pricing-2026-12-02",
+    "providerId": "openai",
+    "title": "OpenAI API pricing",
+    "url": "https://developers.openai.com/api/docs/pricing",
+    "verifiedAt": "2026-12-02",
+    "notes": "Standard token rates, context-length multipliers, web search, file search and file-search tool-call charges. Other processing tiers and storage/runtime charges are outside this snapshot unless explicitly represented."
+  },
+  {
+    "id": "anthropic-pricing-2026-12-02",
+    "providerId": "anthropic",
+    "title": "Claude API pricing",
+    "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+    "verifiedAt": "2026-12-02",
+    "notes": "Standard token prices, prompt-cache read/write rates and server-side web search pricing. Claude 4.6 and later include the 1M context window at standard per-token prices, according to the pricing documentation."
+  },
+  {
+    "id": "google-gemini-pricing-2026-12-02",
+    "providerId": "google",
+    "title": "Gemini Developer API pricing",
+    "url": "https://ai.google.dev/gemini-api/docs/pricing",
+    "verifiedAt": "2026-12-02",
+    "notes": "Gemini 4 Carbon and Argon Standard paid-tier input, output, implicit-cache token and grounding rates. Google Search and Maps free monthly allowances are shared across Gemini 3 and newer models."
+  }
+]

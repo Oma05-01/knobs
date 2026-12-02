@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 2,
+  "snapshotId": "provider-standard-pricing-2026-12-02",
+  "snapshotDate": "2026-12-02",
+  "currency": "USD",
+  "tokenUnit": "per_million_tokens",
+  "billingTier": "standard",
+  "disclaimer": "Versioned list-price estimate, not an invoice or live quote. This snapshot covers Standard processing only. Provider account, region, modality, long-context, volume, tool, storage and other billing rules may change the actual charge; see each pricing card's notes and exclusions.",
+  "prices": [
+    {
+      "providerId": "openai",
+      "modelId": "gpt-6.2-astra",
+      "pricingKey": "openai:gpt-6.2-astra:standard",
+      "billingTier": "standard",
+      "inputPerMillionTokens": 8,
+      "outputPerMillionTokens": 40,
+      "cachedInputPerMillionTokens": 0.4,
+      "cacheWriteRates": [
+        { "windowId": "30m", "ratePerMillionTokens": 10 },
+        { "windowId": "12h", "ratePerMillionTokens": 20 }
+      ],
+      "contextPricing": {
+        "thresholdInputTokens": 272000,
+        "thresholdRule": "strictly_greater_than",
+        "multipliers": { "input": 2, "cachedInput": 2, "cacheWrite": 2, "output": 1.5 },
+        "appliesTo": "entire_request",
+        "notes": ["For requests with more than 272,000 input tokens, input and cache rates double and output is 1.5 times the short-context rate for the full request."]
+      },
+      "outputTokenTreatment": "reasoning_included",
+      "usageCharges": [
+        {
+          "id": "web_search",
+          "label": "Web search calls",
+          "unit": "call",
+          "ratePerThousandUnits": 10,
+          "freeUnitsPerPeriod": 0,
+          "quotaPeriod": "none",
+          "quotaScopeId": "openai:web-search",
+          "sourceId": "openai-pricing-2026-12-02",
+          "notes": ["Search-result content tokens are billed separately at the selected model's token rates and should be included in inputTokens."]
+        },
+        {
+          "id": "file_search_call",
+          "label": "File search tool calls",
+          "unit": "call",
+          "ratePerThousandUnits": 2.5,
+          "freeUnitsPerPeriod": 0,
+          "quotaPeriod": "none",
+          "quotaScopeId": "openai:file-search-calls",
+          "sourceId": "openai-pricing-2026-12-02",
+          "notes": ["Responses API file-search tool-call pricing. Vector-store storage is a separate charge and is excluded below."]
+        }
+      ],
+      "excludedComponents": [
+        { "id": "file_search_storage", "label": "File search vector-store storage", "reason": "$0.10 per GB per day with a 1 GB free allowance; storage duration and account-level allocation are not part of this request calculator.", "sourceId": "openai-pricing-2026-12-02" },
+        { "id": "containers", "label": "Hosted shell and code interpreter containers", "reason": "Billed by container size and session duration; not included in this token-and-call estimate.", "sourceId": "openai-pricing-2026-12-02" },
+        { "id": "regional_processing", "label": "Regional processing and FedRAMP uplift", "reason": "Endpoint-dependent uplift is not selected in this Standard global pricing snapshot.", "sourceId": "openai-pricing-2026-12-02" },
+        { "id": "background_discount", "label": "Eligible background completion discounts", "reason": "Requires a particular background completion window and eligibility; the Standard list-price calculator does not apply the discount.", "sourceId": "openai-pricing-2026-12-02" }
+      ],
+      "sourceIds": ["openai-pricing-2026-12-02"],
+      "pricingNotes": ["Reasoning tokens are included in billable output token usage; do not add the separately reported reasoning-token subset a second time.", "Rates are the Standard short-context rates, with the documented >272K input multiplier represented separately.", "Fast, Batch, Flex and Ultrafast are not estimated by this Standard-only engine."]
+    },
+    {
+      "providerId": "openai",
+      "modelId": "gpt-6.2-sol",
+      "pricingKey": "openai:gpt-6.2-sol:standard",
+      "billingTier": "standard",
+      "inputPerMillionTokens": 2,
+      "outputPerMillionTokens": 10,
+      "cachedInputPerMillionTokens": 0.1,
+      "cacheWriteRates": [
+        { "windowId": "30m", "ratePerMillionTokens": 2.5 },
+        { "windowId": "12h", "ratePerMillionTokens": 5 }
+      ],
+      "contextPricing": {
+        "thresholdInputTokens": 272000,
+        "thresholdRule": "strictly_greater_than",
+        "multipliers": { "input": 2, "cachedInput": 2, "cacheWrite": 2, "output": 1.5 },
+        "appliesTo": "entire_request",
+        "notes": ["For requests with more than 272,000 input tokens, input and cache rates double and output is 1.5 times the short-context rate for the full request."]
+      },
+      "outputTokenTreatment": "reasoning_included",
+      "usageCharges": [
+        {
+          "id": "web_search",
+          "label": "Web search calls",
+          "unit": "call",
+          "ratePerThousandUnits": 10,
+          "freeUnitsPerPeriod": 0,
+          "quotaPeriod": "none",
+          "quotaScopeId": "openai:web-search",
+          "sourceId": "openai-pricing-2026-12-02",
+          "notes": ["Search-result content tokens are billed separately at the selected model's token rates and should be included in inputTokens."]
+        },
+        {
+          "id": "file_search_call",
+          "label": "File search tool calls",
+          "unit": "call",
+          "ratePerThousandUnits": 2.5,
+          "freeUnitsPerPeriod": 0,
+          "quotaPeriod": "none",
+          "quotaScopeId": "openai:file-search-calls",
+          "sourceId": "openai-pricing-2026-12-02",
+          "notes": ["Responses API file-search tool-call pricing. Vector-store storage is a separate charge and is excluded below."]
+        }
+      ],
+      "excludedComponents": [
+        { "id": "file_search_storage", "label": "File search vector-store storage", "reason": "$0.10 per GB per day with a 1 GB free allowance; storage duration and account-level allocation are not part of this request calculator.", "sourceId": "openai-pricing-2026-12-02" },
+        { "id": "containers", "label": "Hosted shell and code interpreter containers", "reason": "Billed by container size and session duration; not included in this token-and-call estimate.", "sourceId": "openai-pricing-2026-12-02" },
+        { "id": "regional_processing", "label": "Regional processing and FedRAMP uplift", "reason": "Endpoint-dependent uplift is not selected in this Standard global pricing snapshot.", "sourceId": "openai-pricing-2026-12-02" },
+        { "id": "background_discount", "label": "Eligible background completion discounts", "reason": "Requires a particular background completion window and eligibility; the Standard list-price calculator does not apply the discount.", "sourceId": "openai-pricing-2026-12-02" }
+      ],
+      "sourceIds": ["openai-pricing-2026-12-02"],
+      "pricingNotes": ["Reasoning tokens are included in billable output token usage; do not add the separately reported reasoning-token subset a second time.", "Rates are the Standard short-context rates, with the documented >272K input multiplier represented separately.", "Fast, Batch, Flex and Ultrafast are not estimated by this Standard-only engine."]
+    },
+    {
+      "providerId": "anthropic",
+      "modelId": "claude-opus-5-5",
+      "pricingKey": "anthropic:claude-opus-5-5:standard",
+      "billingTier": "standard",
+      "inputPerMillionTokens": 4,
+      "outputPerMillionTokens": 20,
+      "cachedInputPerMillionTokens": 0.2,
+      "cacheWriteRates": [
+        { "windowId": "5m", "ratePerMillionTokens": 5 },
+        { "windowId": "1h", "ratePerMillionTokens": 8 }
+      ],
+      "outputTokenTreatment": "reasoning_included",
+      "usageCharges": [
+        {
+          "id": "web_search",
+          "label": "Web search calls",
+          "unit": "search",
+          "ratePerThousandUnits": 10,
+          "freeUnitsPerPeriod": 0,
+          "quotaPeriod": "none",
+          "quotaScopeId": "anthropic:web-search",
+          "sourceId": "anthropic-pricing-2026-12-02",
+          "notes": ["Search-generated content is also billed as model input tokens and must be included in inputTokens.", "Failed web searches are not billed according to the pricing documentation."]
+        }
+      ],
+      "excludedComponents": [
+        { "id": "managed_agent_runtime", "label": "Managed Agents runtime", "reason": "Agent-specific storage and execution charges are outside the standard Messages API token-and-search estimate.", "sourceId": "anthropic-pricing-2026-12-02" },
+        { "id": "data_residency", "label": "US-only inference uplift", "reason": "The optional US-only inference geography multiplier is not selected in this global Standard snapshot.", "sourceId": "anthropic-pricing-2026-12-02" }
+      ],
+      "sourceIds": ["anthropic-pricing-2026-12-02"],
+      "pricingNotes": ["Claude Opus 5.5 includes its 1M-token context window at Standard per-token rates.", "Cache-read and cache-write tokens must be supplied as separate usage categories.", "Batch and Fast mode pricing are excluded."]
+    },
+    {
+      "providerId": "anthropic",
+      "modelId": "claude-sonnet-5-5",
+      "pricingKey": "anthropic:claude-sonnet-5-5:standard",
+      "billingTier": "standard",
+      "inputPerMillionTokens": 2,
+      "outputPerMillionTokens": 10,
+      "cachedInputPerMillionTokens": 0.1,
+      "cacheWriteRates": [
+        { "windowId": "5m", "ratePerMillionTokens": 2.5 },
+        { "windowId": "1h", "ratePerMillionTokens": 4 }
+      ],
+      "outputTokenTreatment": "reasoning_included",
+      "usageCharges": [
+        {
+          "id": "web_search",
+          "label": "Web search calls",
+          "unit": "search",
+          "ratePerThousandUnits": 10,
+          "freeUnitsPerPeriod": 0,
+          "quotaPeriod": "none",
+          "quotaScopeId": "anthropic:web-search",
+          "sourceId": "anthropic-pricing-2026-12-02",
+          "notes": ["Search-generated content is also billed as model input tokens and must be included in inputTokens.", "Failed web searches are not billed according to the pricing documentation."]
+        }
+      ],
+      "excludedComponents": [
+        { "id": "managed_agent_runtime", "label": "Managed Agents runtime", "reason": "Agent-specific storage and execution charges are outside the standard Messages API token-and-search estimate.", "sourceId": "anthropic-pricing-2026-12-02" },
+        { "id": "data_residency", "label": "US-only inference uplift", "reason": "The optional US-only inference geography multiplier is not selected in this global Standard snapshot.", "sourceId": "anthropic-pricing-2026-12-02" }
+      ],
+      "sourceIds": ["anthropic-pricing-2026-12-02"],
+      "pricingNotes": ["Claude Sonnet 5.5 includes its 1M-token context window at Standard per-token rates.", "Cache-read and cache-write tokens must be supplied as separate usage categories.", "Batch and Fast mode pricing are excluded."]
+    },
+    {
+      "providerId": "google",
+      "modelId": "gemini-4-carbon",
+      "pricingKey": "google:gemini-4-carbon:standard",
+      "billingTier": "standard",
+      "inputPerMillionTokens": 4,
+      "outputPerMillionTokens": 20,
+      "cachedInputPerMillionTokens": 0.2,
+      "cacheWriteRates": [],
+      "outputTokenTreatment": "reasoning_included",
+      "usageCharges": [
+        {
+          "id": "google_search_grounding",
+          "label": "Grounding with Google Search",
+          "unit": "grounded_search_request",
+          "ratePerThousandUnits": 14,
+          "freeUnitsPerPeriod": 5000,
+          "quotaPeriod": "month",
+          "quotaScopeId": "google:gemini3plus:search-grounding",
+          "dailyLimitUnits": 1500,
+          "sourceId": "google-gemini-pricing-2026-12-02",
+          "notes": ["5,000 free requests per month are shared across Gemini 3 and newer models; then $14 per 1,000 requests.", "A default limit of 1,500 Search-grounding requests per day per project is documented. The calculator does not model rate-limit eligibility."]
+        },
+        {
+          "id": "google_maps_grounding",
+          "label": "Grounding with Google Maps",
+          "unit": "maps_search_query",
+          "ratePerThousandUnits": 14,
+          "freeUnitsPerPeriod": 5000,
+          "quotaPeriod": "month",
+          "quotaScopeId": "google:gemini3plus:maps-grounding",
+          "sourceId": "google-gemini-pricing-2026-12-02",
+          "notes": ["5,000 free requests per month are shared across Gemini 3 and newer models; then $14 per 1,000 search queries."]
+        }
+      ],
+      "excludedComponents": [
+        { "id": "modality_specific_rates", "label": "Modality-specific input pricing", "reason": "This calculator uses the documented standard text-token rate. Verify modality-specific billing for audio and other non-text workloads before treating the result as an invoice estimate.", "sourceId": "google-gemini-pricing-2026-12-02" },
+        { "id": "batch_flex_priority", "label": "Batch, Flex and Priority processing", "reason": "Only Standard paid-tier rates are represented in this snapshot.", "sourceId": "google-gemini-pricing-2026-12-02" }
+      ],
+      "sourceIds": ["google-gemini-pricing-2026-12-02"],
+      "pricingNotes": ["The output rate explicitly includes thinking tokens. Do not add reasoningTokens separately.", "Gemini 4 uses implicit caching; cached tokens are billed at the cached-input rate. Explicit cache-write pricing is not modelled.", "Grounding result content is included in model input-token usage as well as any separately priced grounding request units."]
+    },
+    {
+      "providerId": "google",
+      "modelId": "gemini-4-argon",
+      "pricingKey": "google:gemini-4-argon:standard",
+      "billingTier": "standard",
+      "inputPerMillionTokens": 4,
+      "outputPerMillionTokens": 20,
+      "cachedInputPerMillionTokens": 0.2,
+      "cacheWriteRates": [],
+      "outputTokenTreatment": "reasoning_included",
+      "usageCharges": [
+        {
+          "id": "google_search_grounding",
+          "label": "Grounding with Google Search",
+          "unit": "grounded_search_request",
+          "ratePerThousandUnits": 14,
+          "freeUnitsPerPeriod": 5000,
+          "quotaPeriod": "month",
+          "quotaScopeId": "google:gemini3plus:search-grounding",
+          "dailyLimitUnits": 1500,
+          "sourceId": "google-gemini-pricing-2026-12-02",
+          "notes": ["5,000 free requests per month are shared across Gemini 3 and newer models; then $14 per 1,000 requests.", "A default limit of 1,500 Search-grounding requests per day per project is documented. The calculator does not model rate-limit eligibility."]
+        },
+        {
+          "id": "google_maps_grounding",
+          "label": "Grounding with Google Maps",
+          "unit": "maps_search_query",
+          "ratePerThousandUnits": 14,
+          "freeUnitsPerPeriod": 5000,
+          "quotaPeriod": "month",
+          "quotaScopeId": "google:gemini3plus:maps-grounding",
+          "sourceId": "google-gemini-pricing-2026-12-02",
+          "notes": ["5,000 free requests per month are shared across Gemini 3 and newer models; then $14 per 1,000 search queries."]
+        }
+      ],
+      "excludedComponents": [
+        { "id": "modality_specific_rates", "label": "Modality-specific input pricing", "reason": "This calculator uses the documented standard text-token rate. Verify modality-specific billing for audio and other non-text workloads before treating the result as an invoice estimate.", "sourceId": "google-gemini-pricing-2026-12-02" },
+        { "id": "batch_flex_priority", "label": "Batch, Flex and Priority processing", "reason": "Only Standard paid-tier rates are represented in this snapshot.", "sourceId": "google-gemini-pricing-2026-12-02" }
+      ],
+      "sourceIds": ["google-gemini-pricing-2026-12-02"],
+      "pricingNotes": ["The output rate explicitly includes thinking tokens. Do not add reasoningTokens separately.", "Gemini 4 uses implicit caching; cached tokens are billed at the cached-input rate. Explicit cache-write pricing is not modelled.", "Grounding result content is included in model input-token usage as well as any separately priced grounding request units."]
+    }
+  ]
+}
