@@ -1,0 +1,686 @@
+{
+  "schemaVersion": 1,
+  "snapshotDate": "2026-12-01",
+  "principles": [
+    "A benchmark result is evidence about a defined task distribution and evaluation setup, not a universal intelligence score.",
+    "Never combine scores across benchmark versions, task splits, prompts, model snapshots, or agent harnesses without an explicit comparability analysis.",
+    "Keep model-only evaluations separate from agent-system evaluations that include tools, scaffolds, budgets, retries, and execution environments.",
+    "A benchmark catalog entry describes how to interpret evidence; it does not assert that any registered model has a score on that benchmark.",
+    "Do not infer that changing an inference parameter changes a published benchmark result. Parameter effects require matched experiments."
+  ],
+  "capabilityDimensions": [
+    {
+      "id": "general_knowledge",
+      "label": "General knowledge",
+      "description": "Recall and application of knowledge across multiple academic and professional domains."
+    },
+    {
+      "id": "scientific_reasoning",
+      "label": "Scientific reasoning",
+      "description": "Solving specialist scientific questions that require domain knowledge and multi-step reasoning."
+    },
+    {
+      "id": "mathematical_reasoning",
+      "label": "Mathematical reasoning",
+      "description": "Solving mathematical problems, from contest-style questions to advanced research-level problems."
+    },
+    {
+      "id": "coding",
+      "label": "Coding",
+      "description": "Generating, modifying, debugging, and validating code."
+    },
+    {
+      "id": "software_engineering",
+      "label": "Software engineering",
+      "description": "Resolving repository-level issues and completing multi-step engineering work."
+    },
+    {
+      "id": "agentic_terminal",
+      "label": "Terminal agent work",
+      "description": "Completing tasks in command-line environments using tools and execution feedback."
+    },
+    {
+      "id": "computer_use",
+      "label": "Computer use",
+      "description": "Operating desktop and web applications to complete multi-step workflows."
+    },
+    {
+      "id": "long_context",
+      "label": "Long-context use",
+      "description": "Finding, combining, and reasoning over information as context length and task complexity increase."
+    },
+    {
+      "id": "knowledge_work",
+      "label": "Knowledge work",
+      "description": "Completing multi-step analytical and professional tasks, often with files or tools."
+    },
+    {
+      "id": "general_capability",
+      "label": "Broad capability",
+      "description": "A source-defined collection of capability evaluations. Interpret through its published methodology."
+    }
+  ],
+  "benchmarks": [
+    {
+      "id": "artificial-analysis-intelligence-index-v5-0-2",
+      "name": "Artificial Analysis Intelligence Index",
+      "publisher": "Artificial Analysis",
+      "kind": "composite_index",
+      "version": "v5.0.2",
+      "status": "current_with_caveats",
+      "catalogRole": "contextual_composite",
+      "evaluationTarget": "model_and_harness",
+      "capabilityDimensions": [
+        "knowledge_work",
+        "coding",
+        "scientific_reasoning",
+        "general_knowledge",
+        "general_capability"
+      ],
+      "description": "A source-defined composite of nine evaluations covering knowledge work, coding, science, and general knowledge.",
+      "dataset": {
+        "itemCount": 9,
+        "itemCountLabel": "constituent evaluations"
+      },
+      "metrics": [
+        {
+          "id": "index_score",
+          "label": "Artificial Analysis Intelligence Index score",
+          "unit": "publisher_index_points",
+          "direction": "higher_is_better",
+          "aggregation": "source_defined_composite",
+          "confidenceIntervalExpected": false,
+          "notes": [
+            "Use only the score and weighting defined by the cited index version.",
+            "This is not an IQ score or a Knobs universal intelligence score."
+          ]
+        }
+      ],
+      "reportingRequirements": [
+        "Exact model snapshot and reported model name",
+        "Index version",
+        "Reasoning configuration",
+        "Tool or agent configuration where applicable",
+        "Index publication or retrieval date"
+      ],
+      "limitations": [
+        "A composite hides differences between its constituent evaluations.",
+        "The index combines different task types and may evaluate complete model-agent configurations rather than an isolated base model.",
+        "Do not compare scores from different index versions as if the scale and composition were unchanged.",
+        "This index is not an IQ score and should not be interpreted as a universal measure of intelligence."
+      ],
+      "comparabilityRules": [
+        "Compare only within the same index version.",
+        "Preserve the published model configuration and harness.",
+        "Use the constituent evaluations for capability-specific interpretation."
+      ],
+      "sourceIds": [
+        "aa-index-current",
+        "aa-index-methodology"
+      ]
+    },
+    {
+      "id": "helm-capabilities-v1-10",
+      "name": "HELM Capabilities",
+      "publisher": "Stanford Center for Research on Foundation Models",
+      "kind": "benchmark_suite",
+      "version": "v1.10.0",
+      "status": "current",
+      "catalogRole": "core_suite",
+      "evaluationTarget": "model",
+      "capabilityDimensions": [
+        "general_knowledge",
+        "scientific_reasoning",
+        "mathematical_reasoning",
+        "coding",
+        "general_capability"
+      ],
+      "description": "A curated set of scenarios for evaluating general language-model capabilities with prompt-level transparency and reproducible runs.",
+      "metrics": [
+        {
+          "id": "scenario_metric",
+          "label": "Scenario-specific metric",
+          "unit": "scenario_defined",
+          "direction": "metric_dependent",
+          "aggregation": "report_per_scenario",
+          "confidenceIntervalExpected": "depends_on_scenario",
+          "notes": [
+            "Record the named scenario and metric; do not assume every HELM result is accuracy.",
+            "Do not collapse the suite to an unqualified mean score."
+          ]
+        }
+      ],
+      "reportingRequirements": [
+        "HELM release",
+        "Scenario ID",
+        "Metric name and direction",
+        "Model snapshot",
+        "Prompt and run configuration"
+      ],
+      "limitations": [
+        "A suite-level label is not a single task or scalar measurement.",
+        "Scenario coverage and leaderboard model snapshots evolve by release."
+      ],
+      "comparabilityRules": [
+        "Compare the same scenario, metric, release, and evaluation setup.",
+        "Use prompt-level records when investigating a result."
+      ],
+      "sourceIds": [
+        "helm-capabilities-v1-10",
+        "helm-home"
+      ]
+    },
+    {
+      "id": "gpqa-diamond",
+      "name": "GPQA Diamond",
+      "publisher": "GPQA authors; evaluations administered by independent research groups",
+      "kind": "benchmark",
+      "version": "Diamond subset (198 questions)",
+      "status": "current_with_caveats",
+      "catalogRole": "core",
+      "evaluationTarget": "model",
+      "capabilityDimensions": [
+        "scientific_reasoning",
+        "general_knowledge"
+      ],
+      "description": "A high-difficulty multiple-choice science question set in biology, chemistry, and physics, authored and reviewed by domain experts.",
+      "dataset": {
+        "itemCount": 198,
+        "itemCountLabel": "questions",
+        "releaseDate": "2023-11-20"
+      },
+      "metrics": [
+        {
+          "id": "accuracy",
+          "label": "Accuracy",
+          "unit": "percent_correct",
+          "direction": "higher_is_better",
+          "aggregation": "single_attempt_accuracy_or_reported_run_mean",
+          "confidenceIntervalExpected": "recommended",
+          "notes": [
+            "The Diamond subset has four answer options; random-guess baseline is 25%.",
+            "Record whether scores are single-run or averaged across repeated runs."
+          ]
+        }
+      ],
+      "reportingRequirements": [
+        "Diamond subset and task revision",
+        "Prompt and answer extraction rule",
+        "Reasoning/tool configuration",
+        "Number of runs",
+        "Whether invalidly formatted answers receive zero"
+      ],
+      "limitations": [
+        "It measures answer selection, not the validity of the model's hidden or written reasoning.",
+        "The domain coverage is specialist science rather than all scientific work.",
+        "Public questions and solutions create contamination risk; preserve evaluation dates and exposure caveats.",
+        "Strict answer parsing can affect scores independently of underlying subject knowledge."
+      ],
+      "comparabilityRules": [
+        "Compare the same Diamond task version and answer parser.",
+        "Do not compare single-attempt scores with multi-run averages without noting the difference.",
+        "Do not interpret the score as a direct measure of scientific research ability."
+      ],
+      "sourceIds": [
+        "gpqa-original-paper",
+        "gpqa-epoch-methodology",
+        "gpqa-epoch-review"
+      ]
+    },
+    {
+      "id": "mmlu-pro",
+      "name": "MMLU-Pro",
+      "publisher": "MMLU-Pro authors",
+      "kind": "benchmark",
+      "version": "NeurIPS 2024 release",
+      "status": "current_with_caveats",
+      "catalogRole": "core",
+      "evaluationTarget": "model",
+      "capabilityDimensions": [
+        "general_knowledge",
+        "scientific_reasoning",
+        "mathematical_reasoning",
+        "general_capability"
+      ],
+      "description": "A more challenging, reasoning-oriented multi-task knowledge benchmark that increases answer choices from four to ten and removes some noisy or trivial questions from MMLU.",
+      "metrics": [
+        {
+          "id": "accuracy",
+          "label": "Accuracy",
+          "unit": "percent_correct",
+          "direction": "higher_is_better",
+          "aggregation": "overall_and_subject_accuracy",
+          "confidenceIntervalExpected": "recommended",
+          "notes": [
+            "Report overall accuracy and subject-level results when available.",
+            "Record whether chain-of-thought or direct-answer prompting is used."
+          ]
+        }
+      ],
+      "reportingRequirements": [
+        "Dataset release",
+        "Prompt format",
+        "Direct-answer or reasoning setup",
+        "Model snapshot",
+        "Subject breakdown where available"
+      ],
+      "limitations": [
+        "It remains a multiple-choice benchmark and cannot establish open-ended reasoning quality.",
+        "Static public questions can be exposed to training data.",
+        "A broad academic subject set is not equivalent to practical professional competence."
+      ],
+      "comparabilityRules": [
+        "Use the same dataset release and prompt policy.",
+        "Keep reasoning and direct-answer runs separate.",
+        "Do not treat MMLU-Pro as interchangeable with original MMLU."
+      ],
+      "sourceIds": [
+        "mmlu-pro-neurips-paper"
+      ]
+    },
+    {
+      "id": "frontiermath-2026-06-12",
+      "name": "FrontierMath",
+      "publisher": "Epoch AI",
+      "kind": "benchmark",
+      "version": "2026-06-12 corrected release (Tiers 1-4)",
+      "status": "current_with_caveats",
+      "catalogRole": "core",
+      "evaluationTarget": "model_and_harness",
+      "capabilityDimensions": [
+        "mathematical_reasoning",
+        "general_capability"
+      ],
+      "description": "A collection of highly challenging original mathematics problems, spanning advanced undergraduate work through research-level problems.",
+      "dataset": {
+        "itemCount": 338,
+        "itemCountLabel": "problems across Tiers 1-4",
+        "releaseDate": "2026-06-12",
+        "notes": "The corrected release contains 295 Tier 1-3 problems and 43 Tier 4 problems."
+      },
+      "metrics": [
+        {
+          "id": "exact_answer_accuracy",
+          "label": "Exact-answer accuracy",
+          "unit": "percent_correct",
+          "direction": "higher_is_better",
+          "aggregation": "all_or_nothing_problem_accuracy",
+          "confidenceIntervalExpected": "recommended",
+          "notes": [
+            "The final answer is graded all-or-nothing; do not imply partial mathematical credit.",
+            "Report tiers separately where possible."
+          ]
+        }
+      ],
+      "reportingRequirements": [
+        "Corrected release date and tier",
+        "Private/public split",
+        "Reasoning effort and token budget",
+        "Tools or computer algebra access",
+        "Number of attempts and grader version"
+      ],
+      "limitations": [
+        "The June 12, 2026 update corrected errors in 42% of problems; scores from the earlier release are not directly comparable.",
+        "The private evaluation subset and access arrangements are not identical for every organization.",
+        "A small number of very difficult problems can produce wide statistical uncertainty."
+      ],
+      "comparabilityRules": [
+        "Never mix pre-correction and corrected-release scores.",
+        "Report Tier 1-3 and Tier 4 separately.",
+        "Record tool access and reasoning configuration; these materially affect task setup."
+      ],
+      "sourceIds": [
+        "frontiermath-epoch-overview",
+        "frontiermath-tier4-methodology",
+        "frontiermath-correction-context"
+      ]
+    },
+    {
+      "id": "terminal-bench-4-1",
+      "name": "Terminal-Bench",
+      "publisher": "Terminal-Bench maintainers; Stanford, Harbor, and Laude Institute hosting partners",
+      "kind": "benchmark",
+      "version": "4.1",
+      "status": "current_with_caveats",
+      "catalogRole": "core",
+      "evaluationTarget": "agent_system",
+      "capabilityDimensions": [
+        "coding",
+        "software_engineering",
+        "agentic_terminal",
+        "knowledge_work"
+      ],
+      "description": "A benchmark for agent work in terminal environments. Published results identify the model and the agent harness and report task resolution, cost, and token usage.",
+      "metrics": [
+        {
+          "id": "resolution_rate",
+          "label": "Task resolution rate",
+          "unit": "percent_resolved",
+          "direction": "higher_is_better",
+          "aggregation": "repeated_trial_resolution_rate",
+          "confidenceIntervalExpected": true,
+          "notes": [
+            "The current leaderboard displays 95% confidence intervals.",
+            "Cost and token usage should be retained alongside success rate."
+          ]
+        }
+      ],
+      "reportingRequirements": [
+        "Terminal-Bench version and task set",
+        "Exact model snapshot",
+        "Agent harness and version",
+        "Tool permissions",
+        "Timeout, token and step budgets",
+        "Retries, cost, and number of trials"
+      ],
+      "limitations": [
+        "This is an agent-system result, not a model-only benchmark score.",
+        "Different harnesses and execution budgets can change outcomes.",
+        "The maintainers explicitly warn that benchmark data should not appear in training corpora."
+      ],
+      "comparabilityRules": [
+        "Compare identical benchmark versions and task sets.",
+        "Keep agent harnesses distinct in tables and charts.",
+        "Do not rank a model independently of its agent configuration using these results."
+      ],
+      "sourceIds": [
+        "terminal-bench-home",
+        "terminal-bench-harbor-dataset"
+      ]
+    },
+    {
+      "id": "swe-bench-pro-v2",
+      "name": "SWE-Bench Pro V2",
+      "publisher": "Scale AI and Reflection",
+      "kind": "benchmark",
+      "version": "Public V2 split (2026-09-22)",
+      "status": "supplementary",
+      "catalogRole": "supplementary",
+      "evaluationTarget": "agent_system",
+      "capabilityDimensions": [
+        "coding",
+        "software_engineering",
+        "agentic_terminal"
+      ],
+      "description": "Repository-level software engineering tasks based on real open-source issues. The V2 public split uses a modified task set and locked evaluation protocol.",
+      "dataset": {
+        "itemCount": 642,
+        "itemCountLabel": "tasks across 11 repositories",
+        "releaseDate": "2026-09-22"
+      },
+      "metrics": [
+        {
+          "id": "task_resolution_rate",
+          "label": "Task resolution rate",
+          "unit": "percent_resolved",
+          "direction": "higher_is_better",
+          "aggregation": "benchmark_test_pass_rate",
+          "confidenceIntervalExpected": "recommended",
+          "notes": [
+            "Record both published grading modes when available.",
+            "A score depends on the agent scaffold, tool policy, and execution environment."
+          ]
+        }
+      ],
+      "reportingRequirements": [
+        "V2 public split and dataset revision",
+        "Model snapshot",
+        "Agent harness",
+        "Network/tool policy",
+        "Pristine evaluation environment",
+        "Grading mode and number of trials"
+      ],
+      "limitations": [
+        "V2 is a newer task set; do not merge its scores with earlier SWE-Bench Pro results.",
+        "A September 2026 research audit of a SWE-Bench Pro Verified variant raised reward-hacking and task-quality concerns; do not assume that finding is an identical audit of this V2 split, but retain independent verification.",
+        "Open-source repository tasks carry residual exposure and contamination risk."
+      ],
+      "comparabilityRules": [
+        "Compare only within the same V2 split, grading mode, and protocol.",
+        "Preserve exact agent harness and web/network permissions.",
+        "Treat as supplementary until task-level validity and independent reproducibility are established."
+      ],
+      "sourceIds": [
+        "swe-bench-pro-v2-scale",
+        "swe-bench-pro-verified-audit"
+      ]
+    },
+    {
+      "id": "osworld-2-0",
+      "name": "OSWorld 2.0",
+      "publisher": "XLANG Lab and collaborators",
+      "kind": "benchmark",
+      "version": "2.0",
+      "status": "current",
+      "catalogRole": "core",
+      "evaluationTarget": "agent_system",
+      "capabilityDimensions": [
+        "computer_use",
+        "agentic_terminal",
+        "knowledge_work"
+      ],
+      "description": "A computer-use benchmark of long-horizon workflows in real operating-system and web-application environments.",
+      "dataset": {
+        "itemCount": 108,
+        "itemCountLabel": "long-horizon tasks",
+        "releaseDate": "2026-06-26",
+        "notes": "The benchmark site reports 31 self-hosted websites, 69.6% of tasks taking more than one hour for humans, and more than 250 average agent steps."
+      },
+      "metrics": [
+        {
+          "id": "binary_task_accuracy",
+          "label": "Full-task success rate",
+          "unit": "percent_fully_completed",
+          "direction": "higher_is_better",
+          "aggregation": "binary_accuracy_all_checkpoints_passed",
+          "confidenceIntervalExpected": "recommended",
+          "notes": [
+            "The Epoch methodology reports binary accuracy when every scoring checkpoint passes.",
+            "Keep partial checkpoint score as a separate metric when available."
+          ]
+        },
+        {
+          "id": "partial_checkpoint_score",
+          "label": "Partial checkpoint score",
+          "unit": "mean_fraction_of_checkpoints",
+          "direction": "higher_is_better",
+          "aggregation": "mean_weighted_checkpoint_completion",
+          "confidenceIntervalExpected": "recommended",
+          "notes": [
+            "This is not interchangeable with binary full-task success."
+          ]
+        }
+      ],
+      "reportingRequirements": [
+        "OSWorld version and environment snapshot",
+        "Model and agent harness",
+        "Tool and screenshot/action policy",
+        "Step budget (default leaderboard budget is 500 steps)",
+        "Reasoning configuration and estimated cost",
+        "Binary and partial metrics separately"
+      ],
+      "limitations": [
+        "Results measure a complete computer-use agent system rather than the base model alone.",
+        "Long task horizons make full-task success stringent; partial checkpoint completion provides complementary information.",
+        "Environment setup and application state must be reproducible."
+      ],
+      "comparabilityRules": [
+        "Compare same benchmark version and environment.",
+        "Keep binary success and partial checkpoint score distinct.",
+        "Record step budgets, tools, and model reasoning settings."
+      ],
+      "sourceIds": [
+        "osworld-2-official",
+        "osworld-2-epoch-methodology"
+      ]
+    },
+    {
+      "id": "metr-time-horizon-1-1",
+      "name": "METR Task-Completion Time Horizon",
+      "publisher": "METR",
+      "kind": "capability_measure",
+      "version": "Time Horizon 1.1",
+      "status": "supplementary",
+      "catalogRole": "contextual_measure",
+      "evaluationTarget": "agent_system",
+      "capabilityDimensions": [
+        "software_engineering",
+        "agentic_terminal",
+        "general_capability"
+      ],
+      "description": "Estimates the human-expert task duration at which an AI agent is predicted to succeed with a specified reliability level.",
+      "metrics": [
+        {
+          "id": "time_horizon_50",
+          "label": "50% success time horizon",
+          "unit": "human_task_duration",
+          "direction": "higher_is_more_capable",
+          "aggregation": "reliability_threshold_duration",
+          "confidenceIntervalExpected": true,
+          "notes": [
+            "Task duration is estimated using human expert completion time.",
+            "The 50% and 80% reliability horizons are separate measures."
+          ]
+        },
+        {
+          "id": "time_horizon_80",
+          "label": "80% success time horizon",
+          "unit": "human_task_duration",
+          "direction": "higher_is_more_capable",
+          "aggregation": "reliability_threshold_duration",
+          "confidenceIntervalExpected": true,
+          "notes": [
+            "Do not compare a 50% horizon with an 80% horizon."
+          ]
+        }
+      ],
+      "reportingRequirements": [
+        "Time Horizon version",
+        "Reliability threshold",
+        "Task suite and task inclusion",
+        "Agent scaffold and model snapshot",
+        "Measurement date"
+      ],
+      "limitations": [
+        "The public Time Horizon page says it is no longer actively updated and was last updated September 8, 2026.",
+        "The task suite is software-heavy and does not represent every domain of intelligence.",
+        "This measures an agent system and its reliability over task duration, not a raw model property."
+      ],
+      "comparabilityRules": [
+        "Compare the same reliability threshold and methodology version.",
+        "Preserve the task suite and agent scaffold.",
+        "Label the data as a METR task-duration measure, not a general benchmark score."
+      ],
+      "sourceIds": [
+        "metr-time-horizon-page"
+      ]
+    },
+    {
+      "id": "ruler-long-context",
+      "name": "RULER",
+      "publisher": "NVIDIA and RULER paper authors",
+      "kind": "evaluation_protocol",
+      "version": "2024 paper release",
+      "status": "current_with_caveats",
+      "catalogRole": "core_protocol",
+      "evaluationTarget": "model",
+      "capabilityDimensions": [
+        "long_context",
+        "general_knowledge"
+      ],
+      "description": "A configurable synthetic long-context evaluation that extends simple needle retrieval with multi-needle, multi-hop tracing, and aggregation tasks across different input lengths.",
+      "dataset": {
+        "itemCount": 13,
+        "itemCountLabel": "representative task configurations in the paper evaluation",
+        "releaseDate": "2024-04-09"
+      },
+      "metrics": [
+        {
+          "id": "accuracy_by_context_length",
+          "label": "Accuracy by context length and task type",
+          "unit": "percent_correct_by_bucket",
+          "direction": "higher_is_better",
+          "aggregation": "stratified_curve",
+          "confidenceIntervalExpected": "recommended",
+          "notes": [
+            "Report each task family and context-length bucket.",
+            "Do not reduce to a single context-window number."
+          ]
+        }
+      ],
+      "reportingRequirements": [
+        "Exact task configurations",
+        "Input token lengths",
+        "Task complexity and category",
+        "Position of relevant information",
+        "Prompt, truncation, and output limits"
+      ],
+      "limitations": [
+        "The tasks are synthetic and do not fully represent natural long-document work.",
+        "The authors describe RULER as a useful test bed, not a replacement for realistic tasks.",
+        "Claimed context-window size is not the same as effective usable context."
+      ],
+      "comparabilityRules": [
+        "Compare identical configurations at identical context lengths.",
+        "Plot performance against context length and task family.",
+        "Do not infer that a large context window guarantees effective context use."
+      ],
+      "sourceIds": [
+        "ruler-paper",
+        "ruler-nvidia-repository"
+      ]
+    },
+    {
+      "id": "swe-bench-verified-historical",
+      "name": "SWE-bench Verified",
+      "publisher": "SWE-bench authors; reviewed by Epoch AI and audited by OpenAI",
+      "kind": "benchmark",
+      "version": "500-task Verified subset",
+      "status": "historical_only",
+      "catalogRole": "historical_context_only",
+      "evaluationTarget": "agent_system",
+      "capabilityDimensions": [
+        "coding",
+        "software_engineering",
+        "agentic_terminal"
+      ],
+      "description": "A 500-task subset of repository issue-resolution tasks. Retained in Knobs only to explain historical leaderboard results and why a benchmark may lose validity over time.",
+      "dataset": {
+        "itemCount": 500,
+        "itemCountLabel": "historical task subset"
+      },
+      "metrics": [
+        {
+          "id": "resolved_rate",
+          "label": "Resolved issue rate",
+          "unit": "percent_resolved",
+          "direction": "higher_is_better",
+          "aggregation": "test_pass_rate",
+          "confidenceIntervalExpected": "recommended",
+          "notes": [
+            "Metric retained for historical records only."
+          ]
+        }
+      ],
+      "reportingRequirements": [
+        "Historical benchmark revision",
+        "Model and harness",
+        "Evaluation date",
+        "Scoring harness"
+      ],
+      "limitations": [
+        "Epoch AI classifies the benchmark as flawed following contamination and test-quality concerns.",
+        "OpenAI reported broad exposure of frontier models to problem statements and solutions and stopped reporting it as a frontier coding measure."
+      ],
+      "comparabilityRules": [
+        "Do not use for current frontier model rankings.",
+        "Display a historical-only warning on all results.",
+        "Never silently merge with SWE-Bench Pro or SWE-Bench Pro V2."
+      ],
+      "sourceIds": [
+        "swe-bench-verified-epoch-review",
+        "swe-bench-verified-openai-audit"
+      ]
+    }
+  ]
+}
