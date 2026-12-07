@@ -1,13 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useRef,} from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import {
   AlertTriangle,
   Check,
   ChevronDown,
-  CircleHelp,
   Copy,
   ExternalLink,
   Info,
@@ -60,8 +59,9 @@ function formatUsd(value: number): string {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
-    minimumFractionDigits: value > 0 && value < 0.01 ? 5 : 2,
-    maximumFractionDigits: value > 0 && value < 0.01 ? 6 : 2,
+    minimumFractionDigits: 2,
+    // Preserve useful precision for small per-request costs (for example $0.01408).
+    maximumFractionDigits: value > 0 && value < 1 ? 6 : 2,
   }).format(value);
 }
 
@@ -141,12 +141,19 @@ export function StudioWorkspace() {
   const reset = useStudioStore((state) => state.reset);
   const snapshot = useStudioSnapshot();
   const reduceMotion = useReducedMotion();
+  const [mobileView, setMobileView] = useState<"model" | "usage" | "evidence">("model");
 
-const notice = useStudioStore((state) => state.scenarioNotice);
-const publishScenarioNotice = useStudioStore(
-  (state) => state.publishScenarioNotice,
-);
-const restoredFromUrl = useRef(false);
+  const selectMobileView = (view: "model" | "usage" | "evidence") => {
+    // Keep the user's scroll position. The section switcher is sticky on phones,
+    // so changing views should not create an unexpected jump to the page top.
+    setMobileView(view);
+  };
+
+  const notice = useStudioStore((state) => state.scenarioNotice);
+  const publishScenarioNotice = useStudioStore(
+    (state) => state.publishScenarioNotice,
+  );
+  const restoredFromUrl = useRef(false);
   const model = useMemo(() => getModelById(configuration.modelId), [configuration.modelId]);
   const provider = modelRegistry.providers.find((item) => item.id === model?.providerId);
 
@@ -238,12 +245,12 @@ const restoredFromUrl = useRef(false);
   };
 
   return (
-    <main className="studio-page">
+    <main className="studio-page" data-mobile-view={mobileView}>
       <div className="studio-heading">
         <div>
-          <div className="eyebrow"><span className="eyebrow-line" /> MODEL CONFIGURATION WORKSPACE <span className="eyebrow-divider">/</span> 01</div>
+          <div className="eyebrow"><span className="eyebrow-line" /> MODEL STUDIO <span className="eyebrow-divider">/</span> 01</div>
           <h1>Tune the model.<br /><em>See the trade-offs.</em></h1>
-          <p className="studio-lede">A tactile control surface for model behaviour, published evidence and estimated API economics.</p>
+          <p className="studio-lede">Adjust model settings and see what each setup could cost.</p>
         </div>
         <div className="heading-actions">
           <div className="snapshot-stamp">
@@ -269,11 +276,217 @@ const restoredFromUrl = useRef(false);
         </motion.div>
       )}
 
+      <nav className="studio-mobile-tabs" aria-label="Studio sections">
+        <button type="button" aria-pressed={mobileView === "model"} onClick={() => selectMobileView("model")}>Model</button>
+        <button type="button" aria-pressed={mobileView === "usage"} onClick={() => selectMobileView("usage")}>Usage</button>
+        <button type="button" aria-pressed={mobileView === "evidence"} onClick={() => selectMobileView("evidence")}>Evidence</button>
+      </nav>
+
+      <section className="surface-panel mobile-model-panel" aria-label="Model configuration">
+        <div className="mobile-panel-heading">
+          <div>
+            <span className="mobile-overline">START HERE</span>
+            <h2>Choose your model</h2>
+            <p>Pick a model, then adjust how much reasoning effort it uses.</p>
+          </div>
+          <span className="mobile-model-provider">{provider?.displayName ?? model.providerName}</span>
+        </div>
+
+        <label className="mobile-model-select">
+          <span className="mobile-field-label">MODEL</span>
+          <span className="select-wrap select-model-wrap">
+            <select value={model.id} onChange={(event) => onModelChange(event.target.value)} aria-label="Select model">
+              {modelRegistry.providers.map((item) => (
+                <optgroup label={item.displayName} key={item.id}>
+                  {item.models.map((providerModel) => (
+                    <option key={providerModel.id} value={providerModel.id}>{providerModel.displayName}</option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+            <ChevronDown size={15} />
+          </span>
+          <span className="mobile-model-meta">
+            <span>{formatTokens(model.contextWindowTokens)} context</span>
+            <i />
+            <span>Up to {formatTokens(model.maxOutputTokens)} output</span>
+            {provider?.documentationUrl && (
+              <a href={provider.documentationUrl} target="_blank" rel="noreferrer">Provider details <ExternalLink size={11} /></a>
+            )}
+          </span>
+        </label>
+
+        <div className="mobile-primary-control">
+          <div className="mobile-control-heading">
+            <div>
+              <span className="mobile-field-label">REASONING EFFORT</span>
+              <p>How much effort the model may spend working through a task.</p>
+            </div>
+            <span className="mobile-current-value">{effortValue === "auto" ? "Auto" : titleCase(effortValue)}</span>
+          </div>
+          <div className="effort-selector effort-selector-mobile" role="group" aria-label="Reasoning effort">
+            {effortOptions.map((effort) => (
+              <button
+                className={effortValue === effort ? "is-selected" : ""}
+                type="button"
+                key={effort}
+                onClick={() => setReasoningEffort(effort === "auto" ? undefined : effort)}
+                aria-pressed={effortValue === effort}
+              >
+                {effort === "auto" ? "Auto" : titleCase(effort)}
+              </button>
+            ))}
+          </div>
+          <p className="mobile-control-note">Effort settings are provider-specific. They don't guarantee a fixed number of reasoning tokens.</p>
+        </div>
+
+        <div className="mobile-output-control">
+          <div className="mobile-output-copy">
+            <span className="mobile-field-label">RESPONSE LIMIT</span>
+            <small>Maximum response size per request.</small>
+          </div>
+          <RotaryControl
+            label="Response limit"
+            value={outputCeiling}
+            min={128}
+            max={outputControlLimit}
+            step={outputControlLimit > model.maxOutputTokens ? 256 : 128}
+            formatter={formatTokens}
+            onChange={(value) => updateConfiguration({ maxOutputTokens: value })}
+            size="small"
+          />
+        </div>
+
+        <div className={`mobile-compatibility${snapshot.compatibility.ok ? " is-valid" : " is-warning"}`}>
+          <span className="mobile-compatibility-icon">
+            {snapshot.compatibility.ok ? <Check size={15} /> : <AlertTriangle size={15} />}
+          </span>
+          <span className="mobile-compatibility-copy">
+            <strong>{snapshot.compatibility.ok ? "Settings look compatible" : "A setting needs attention"}</strong>
+            <small>{snapshot.compatibility.ok ? "No known conflicts for this model and API." : `${snapshot.compatibility.issues.length} compatibility issue${snapshot.compatibility.issues.length === 1 ? "" : "s"} to review.`}</small>
+          </span>
+          {!snapshot.compatibility.ok && (
+            <details className="mobile-compatibility-details">
+              <summary>Review</summary>
+              <ul className="issue-list">
+                {snapshot.compatibility.issues.map((issue, index) => (
+                  <li key={`${issue.field}-${index}`}><strong>{titleCase(issue.field)}:</strong> {issue.message}</li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </div>
+
+        <details className="mobile-advanced-settings">
+          <summary>
+            <span><SlidersHorizontal size={15} /> More settings</span>
+            <span className="mobile-advanced-summary">API, tools and model limits <ChevronDown size={15} /></span>
+          </summary>
+          <div className="mobile-advanced-content">
+            <label className="field-block">
+              <span className="field-label">API SURFACE</span>
+              <span className="select-wrap">
+                <select
+                  value={configuration.apiSurface ?? model.recommendedApiSurface}
+                  onChange={(event) => updateConfiguration({ apiSurface: event.target.value as NonNullable<StudioConfiguration["apiSurface"]> })}
+                  aria-label="Select API surface"
+                >
+                  {model.apiSurfaces.map((surface) => <option value={surface} key={surface}>{API_LABELS[surface] ?? surface}</option>)}
+                </select>
+                <ChevronDown size={15} />
+              </span>
+              <span className="field-footnote">{model.apiSurfaces.length} supported surface{model.apiSurfaces.length === 1 ? "" : "s"} for this model</span>
+            </label>
+
+            {reasoningModes.length > 0 && (
+              <div className="mobile-advanced-field">
+                <span className="field-label">REASONING MODE</span>
+                <div className="mode-switch" role="group" aria-label="Reasoning mode">
+                  <button
+                    type="button"
+                    className={!configuration.reasoningMode ? "is-selected" : ""}
+                    onClick={() => setReasoningMode(undefined)}
+                    aria-pressed={!configuration.reasoningMode}
+                  >Default</button>
+                  {reasoningModes.map((mode) => (
+                    <button
+                      type="button"
+                      key={mode}
+                      className={configuration.reasoningMode === mode ? "is-selected" : ""}
+                      onClick={() => setReasoningMode(mode)}
+                      aria-pressed={configuration.reasoningMode === mode}
+                    >{titleCase(mode)}</button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {model.longDecodeMaxOutputTokens && (
+              <button
+                type="button"
+                className={`background-switch${configuration.backgroundExecution ? " is-enabled" : ""}`}
+                aria-pressed={configuration.backgroundExecution}
+                onClick={() => updateConfiguration({ backgroundExecution: !configuration.backgroundExecution })}
+              >
+                <span className="background-switch-led"><Zap size={12} /></span>
+                <span className="background-copy"><strong>Background execution</strong><small>Required above {formatTokens(model.maxOutputTokens)} output tokens.</small></span>
+                <span className="background-state">{configuration.backgroundExecution ? "ON" : "OFF"}</span>
+              </button>
+            )}
+
+            <SamplingSupport modelId={model.id} />
+
+            <details className="mobile-model-specs">
+              <summary>Model limits and details <ChevronDown size={13} /></summary>
+              <div className="spec-strip" aria-label="Model limits">
+                <div className="spec-cell"><span>CONTEXT WINDOW</span><strong>{formatTokens(model.contextWindowTokens)}</strong></div>
+                <div className="spec-cell"><span>MAX INPUT</span><strong>{model.maxInputTokens ? formatTokens(model.maxInputTokens) : "Unified"}</strong></div>
+                <div className="spec-cell"><span>{model.longDecodeMaxOutputTokens ? "SYNC OUTPUT" : "MAX OUTPUT"}</span><strong>{formatTokens(model.maxOutputTokens)}</strong></div>
+                <div className="spec-cell spec-provider"><span>PROVIDER</span><strong>{model.providerName}</strong></div>
+              </div>
+            </details>
+
+            <details className="toolchain-details">
+              <summary className="toolchain-summary">
+                <span>TOOLS AND CONNECTED CAPABILITIES</span>
+                <strong>{configuration.enabledTools.length} enabled / {model.tools.length} available</strong>
+                <ChevronDown size={14} />
+              </summary>
+              <div className="toolchain-content">
+                <p className="toolchain-note"><Info size={13} /> Tools extend a model workflow; they don't change the base model. Some tools require a specific API surface.</p>
+                {model.tools.length > 0 ? (
+                  <div className="tool-grid">
+                    {model.tools.map((toolId) => {
+                      const enabled = configuration.enabledTools.includes(toolId);
+                      return (
+                        <button
+                          type="button"
+                          className={`tool-switch${enabled ? " is-enabled" : ""}`}
+                          key={toolId}
+                          aria-pressed={enabled}
+                          onClick={() => onToolToggle(toolId)}
+                        >
+                          <span className="tool-switch-indicator">{enabled ? <Check size={11} /> : <span />}</span>
+                          <span>{TOOL_LABELS[toolId] ?? titleCase(toolId)}</span>
+                          <span className="tool-switch-state">{enabled ? "ON" : "OFF"}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <p className="empty-inline">No tools are listed for this model in the current registry snapshot.</p>
+                )}
+              </div>
+            </details>
+          </div>
+        </details>
+      </section>
+
       <div className="studio-layout">
         <section className="surface-panel console-panel">
           <div className="panel-topline">
-            <div className="panel-index"><span className="panel-led" /> SIGNAL CHAIN / MODEL BAY 01</div>
-            <div className="panel-topline-right">CONFIGURATION SURFACE <span>V1.0</span></div>
+            <div className="panel-index"><span className="panel-led" /> MODEL SETTINGS</div>
+            <div className="panel-topline-right">CONFIGURATION <span>V1.0</span></div>
           </div>
 
           <div className="model-picker-row">
@@ -395,14 +608,14 @@ const restoredFromUrl = useRef(false);
 
             <div className="output-control">
               <RotaryControl
-                label="OUTPUT CEILING"
+                label="MAX OUTPUT"
                 value={outputCeiling}
                 min={128}
                 max={outputControlLimit}
                 step={outputControlLimit > model.maxOutputTokens ? 256 : 128}
                 formatter={formatTokens}
                 onChange={(value) => updateConfiguration({ maxOutputTokens: value })}
-                helper={model.longDecodeMaxOutputTokens ? "Synchronous or background response budget · drag vertically" : "Maximum response budget · drag vertically"}
+                helper={model.longDecodeMaxOutputTokens ? "Maximum response size · drag to adjust" : "Maximum response tokens · drag to adjust"}
               />
             </div>
           </div>
@@ -421,13 +634,20 @@ const restoredFromUrl = useRef(false);
             </button>
           )}
 
-          <div className="console-divider"><span>TOOLCHAIN / AUGMENTED CAPABILITY</span><i /></div>
+          <details className="toolchain-details">
+            <summary className="toolchain-summary">
+              <span>TOOLCHAIN / AUGMENTED CAPABILITY</span>
+              <strong>{configuration.enabledTools.length} enabled / {model.tools.length} available</strong>
+              <ChevronDown size={14} />
+            </summary>
+            <div className="toolchain-content">
+              <div className="console-divider"><span>AVAILABLE TOOLS</span><i /></div>
           <div className="toolchain-header">
             <div>
               <h3>Available tools</h3>
               <p>Tools extend a model workflow; they are not a change to the base model itself.</p>
             </div>
-            <span className="tool-count">{configuration.enabledTools.length} ENABLED <b>/</b> {model.tools.length} AVAILABLE</span>
+
           </div>
           {model.tools.length > 0 ? (
             <div className="tool-grid">
@@ -452,6 +672,8 @@ const restoredFromUrl = useRef(false);
             <p className="empty-inline">No tools are listed for this model in the current registry snapshot.</p>
           )}
           <p className="toolchain-note"><Info size={13} /> Some tools require a particular API surface. Compatibility is checked against the selected model and API before a request could be built.</p>
+            </div>
+          </details>
         </section>
 
         <aside className="readout-column">
@@ -477,7 +699,7 @@ const restoredFromUrl = useRef(false);
 
           <section className="surface-panel economics-readout">
             <div className="panel-topline">
-              <div className="panel-index"><span className="panel-led panel-led-amber" /> COST / LIVE ESTIMATE</div>
+              <div className="panel-index"><span className="panel-led panel-led-amber" /> COST / SCENARIO ESTIMATE</div>
               <Zap size={15} />
             </div>
             <div className="cost-hero">
@@ -495,7 +717,9 @@ const restoredFromUrl = useRef(false);
                 <strong>{requestsPerMonth.toLocaleString("en-US")}</strong>
               </div>
             </div>
-            <div className="cost-breakdown">
+            <details className="cost-breakdown-details">
+              <summary>Request breakdown <ChevronDown size={13} /></summary>
+              <div className="cost-breakdown">
               <div className="breakdown-heading"><span>REQUEST BREAKDOWN</span><span>{snapshot.requestCost?.snapshotDate ?? "—"}</span></div>
               {snapshot.requestCost?.lineItems.length ? snapshot.requestCost.lineItems.map((item) => (
                 <div className="breakdown-row" key={item.id}>
@@ -503,7 +727,8 @@ const restoredFromUrl = useRef(false);
                   <strong>{formatUsd(item.costUsd)}</strong>
                 </div>
               )) : <p className="empty-inline">Cost breakdown is unavailable for this model snapshot.</p>}
-            </div>
+              </div>
+            </details>
             <details className="pricing-details">
               <summary>Assumptions & exclusions <ChevronDown size={13} /></summary>
               <ul>
@@ -513,19 +738,6 @@ const restoredFromUrl = useRef(false);
               </ul>
             </details>
           </section>
-
-          <section className="surface-panel model-integrity-panel">
-            <div className="panel-topline">
-              <div className="panel-index"><span className="panel-led" /> MODEL INTEGRITY</div>
-              <CircleHelp size={15} />
-            </div>
-            <div className="integrity-metric-row">
-              <div><strong>{measuredDimensions}<span>/{evidenceProfile?.dimensions.length ?? 0}</span></strong><small>DIMENSIONS WITH DIRECT EVIDENCE</small></div>
-              <div><strong>{totalEvidence}</strong><small>LINKED OBSERVATIONS</small></div>
-            </div>
-            <p>Published results remain tied to their exact model version, benchmark, configuration and evaluation target. No universal intelligence score is inferred.</p>
-            <div className="performance-baseline"><span>LATENCY / RELIABILITY BASELINE</span><strong>Not measured</strong><small>No matched response-time or reliability observations are linked to this model snapshot.</small></div>
-          </section>
         </aside>
       </div>
 
@@ -533,32 +745,32 @@ const restoredFromUrl = useRef(false);
         <div className="workload-heading">
           <div>
             <div className="panel-index"><span className="panel-led panel-led-amber" /> REQUEST PROFILE / LOCAL ASSUMPTIONS</div>
-            <h2>Shape the workload.</h2>
-            <p>These controls change the cost projection and context checks. They do not change the model&apos;s published benchmark record.</p>
+            <h2>Set your usage.</h2>
+            <p>Estimate how much you send the model and how often you use it. These assumptions change the cost estimate, not published benchmark results.</p>
           </div>
           <span className="estimate-badge">ESTIMATE ONLY</span>
         </div>
         <div className="workload-dials">
           <RotaryControl
-            label="AVERAGE INPUT"
+            label="INPUT TOKENS"
             value={estimatedUsage.inputTokens}
             min={128}
             max={currentInputCeiling}
             step={128}
             formatter={formatTokens}
             onChange={(value) => setEstimatedUsage({ inputTokens: value })}
-            helper="Uncached input tokens per request"
+            helper="Approximate tokens sent per request"
             size="small"
           />
           <RotaryControl
-            label="AVERAGE OUTPUT"
+            label="OUTPUT TOKENS"
             value={estimatedUsage.outputTokens}
             min={64}
             max={Math.max(64, outputControlLimit)}
             step={64}
             formatter={formatTokens}
             onChange={(value) => setEstimatedUsage({ outputTokens: value })}
-            helper="Billable output tokens per request · full registered output range"
+            helper="Approximate response tokens per request"
             size="small"
           />
           <div className="volume-control">
@@ -585,6 +797,99 @@ const restoredFromUrl = useRef(false);
         <div className={`workload-footnote${outputEstimateExceedsCeiling ? " workload-warning" : ""}`}><Info size={13} /> {outputEstimateExceedsCeiling ? `The average output estimate (${formatTokens(estimatedUsage.outputTokens)}) is above the configured output ceiling (${formatTokens(outputCeiling)}). Adjust one before treating this workload as feasible.` : "Cached input, cache writes, reasoning-token telemetry and metered tool usage are separate pricing dimensions. They remain at their current values unless explicitly entered elsewhere."}</div>
       </section>
 
+      <section className="surface-panel mobile-evidence-panel" aria-label="Model evidence summary">
+        <div className="mobile-panel-heading">
+          <div>
+            <span className="mobile-overline">PUBLISHED RESEARCH</span>
+            <h2>What do we know?</h2>
+            <p>Only results linked to this exact model version are shown.</p>
+          </div>
+          <span className="mobile-evidence-date">{formatDate(evidenceProfile?.researchSnapshot ?? modelRegistry.snapshotDate)}</span>
+        </div>
+
+        <div className="mobile-evidence-stats">
+          <div><strong>{measuredDimensions}/{evidenceProfile?.dimensions.length ?? 0}</strong><span>Areas with direct evidence</span></div>
+          <div><strong>{totalEvidence}</strong><span>Linked observations</span></div>
+        </div>
+
+        {totalEvidence === 0 ? (
+          <div className="mobile-evidence-empty">
+            <span className="mobile-evidence-empty-icon"><Info size={18} /></span>
+            <div>
+              <strong>No published results linked yet</strong>
+              <p>We don't currently have benchmark observations connected to {model.displayName}. This does not mean the model performs poorly; it means we don't have verified results to show.</p>
+            </div>
+          </div>
+        ) : (
+          <div className="mobile-evidence-results">
+            {evidenceProfile?.dimensions.filter((dimension) => dimension.evidence.length > 0).map((dimension) => (
+              <details className="mobile-evidence-dimension" key={dimension.dimension}>
+                <summary><span>{dimension.label}</span><strong>{dimension.evidence.length} result{dimension.evidence.length === 1 ? "" : "s"}</strong><ChevronDown size={14} /></summary>
+                {dimension.evidence.map((item) => (
+                  <div className="mobile-evidence-record" key={item.observationId}>
+                    <strong>{item.benchmarkName}</strong>
+                    <span>{item.score.toLocaleString("en-US", { maximumFractionDigits: 2 })} {item.scoreUnit.replaceAll("_", " ")} · {item.benchmarkVersionAsReported}</span>
+                    <small>{item.publisher} · {formatDate(item.publishedAt)} · {item.modelNameAsReported} ({item.configurationAsReported})</small>
+                    <a href={item.sourceUrl} target="_blank" rel="noreferrer">View source <ExternalLink size={11} /></a>
+                  </div>
+                ))}
+              </details>
+            ))}
+            {contextualEvidence.map((item) => (
+              <div className="mobile-evidence-record" key={item.observationId}>
+                <strong>{item.benchmarkName}</strong>
+                <span>{item.score.toLocaleString("en-US", { maximumFractionDigits: 2 })} {item.scoreUnit.replaceAll("_", " ")} · {item.benchmarkVersionAsReported}</span>
+                <small>Composite result · {item.publisher} · {item.modelNameAsReported}</small>
+                <a href={item.sourceUrl} target="_blank" rel="noreferrer">View source <ExternalLink size={11} /></a>
+              </div>
+            ))}
+            {agentEvidence.length > 0 && (
+              <details className="mobile-evidence-class">
+                <summary>Model + tool / agent results ({agentEvidence.length}) <ChevronDown size={13} /></summary>
+                {agentEvidence.map((item) => <EvidenceItem evidence={item} key={item.observationId} />)}
+              </details>
+            )}
+            {supplementaryEvidence.length > 0 && (
+              <details className="mobile-evidence-class">
+                <summary>Supplementary results ({supplementaryEvidence.length}) <ChevronDown size={13} /></summary>
+                {supplementaryEvidence.map((item) => <EvidenceItem evidence={item} key={item.observationId} />)}
+              </details>
+            )}
+            {historicalEvidence.length > 0 && (
+              <details className="mobile-evidence-class">
+                <summary>Historical results ({historicalEvidence.length}) <ChevronDown size={13} /></summary>
+                {historicalEvidence.map((item) => <EvidenceItem evidence={item} key={item.observationId} />)}
+              </details>
+            )}
+          </div>
+        )}
+
+        <details className="mobile-evidence-dimensions">
+          <summary>Browse all capability areas <ChevronDown size={14} /></summary>
+          <div>
+            {evidenceProfile?.dimensions.map((dimension) => (
+              <div className="mobile-dimension-row" key={dimension.dimension}>
+                <span>{dimension.label}</span>
+                <strong className={dimension.status === "published_evidence_available" ? "has-evidence" : ""}>
+                  {dimension.status === "published_evidence_available" ? `${dimension.evidence.length} linked` : "Not measured"}
+                </strong>
+              </div>
+            ))}
+          </div>
+        </details>
+
+        <div className="mobile-evidence-footnote">
+          <ShieldCheck size={14} />
+          <span>Scores are tied to their reported model version, benchmark, configuration and test conditions. We don't turn missing data into a score.</span>
+        </div>
+
+        <div className="mobile-configuration-evidence">
+          <span className="field-label">DO SETTINGS CHANGE PERFORMANCE?</span>
+          <strong>Not measured by Knobs yet</strong>
+          <p>We need matched experiments before claiming that a configuration change improves a model's results.</p>
+        </div>
+      </section>
+
       <section className="surface-panel evidence-panel">
         <div className="evidence-heading">
           <div>
@@ -592,10 +897,27 @@ const restoredFromUrl = useRef(false);
             <h2>What is actually known?</h2>
             <p>Evidence is shown at the level the source supports. Missing measurements are not model weaknesses.</p>
           </div>
-          <div className="evidence-snapshot">
-            <span>RESEARCH SNAPSHOT</span>
-            <strong>{evidenceProfile?.researchSnapshot ?? "—"}</strong>
+          <div className="evidence-heading-meta">
+            <div className="evidence-metrics-inline">
+              <div>
+                <strong>{measuredDimensions} of {evidenceProfile?.dimensions.length ?? 0}</strong>
+                <span>DIMENSIONS WITH DIRECT EVIDENCE</span>
+              </div>
+              <div>
+                <strong>{totalEvidence}</strong>
+                <span>LINKED OBSERVATIONS</span>
+              </div>
+            </div>
+            <div className="evidence-snapshot">
+              <span>RESEARCH SNAPSHOT</span>
+              <strong>{evidenceProfile?.researchSnapshot ?? "—"}</strong>
+            </div>
           </div>
+        </div>
+
+        <div className="evidence-context-note">
+          <p>Published results remain tied to their exact model version, benchmark, configuration and evaluation target. No universal intelligence score is inferred.</p>
+          <span><strong>Latency / reliability:</strong> Not measured. No matched response-time or reliability observations are linked to this model snapshot.</span>
         </div>
 
         <div className="evidence-dimension-grid">
@@ -604,7 +926,10 @@ const restoredFromUrl = useRef(false);
               <span className="dimension-led" />
               <div className="dimension-copy">
                 <strong>{dimension.label}</strong>
-                <span>{dimension.explanation}</span>
+                <details className="dimension-explanation">
+                  <summary>Context</summary>
+                  <p>{dimension.explanation}</p>
+                </details>
               </div>
               <span className={`dimension-status${dimension.status === "published_evidence_available" ? " status-measured" : ""}`}>
                 {dimension.status === "published_evidence_available" ? `${dimension.evidence.length} source${dimension.evidence.length === 1 ? "" : "s"}` : "Not measured"}
@@ -662,6 +987,51 @@ const restoredFromUrl = useRef(false);
         <span><ShieldCheck size={14} /> EVIDENCE-AWARE BY DESIGN</span>
         <span>Current pricing snapshot: {snapshot.requestCost?.snapshotDate ?? "unavailable"} · Cost values are estimates, not quotes.</span>
       </div>
+
+      <details className="mobile-cost-dock">
+        <summary className="mobile-cost-summary">
+          <span className="mobile-cost-kicker">
+            <span>COST ESTIMATE</span>
+            <span className={`mobile-cost-status${snapshot.compatibility.ok ? " is-valid" : " is-warning"}`}>{snapshot.compatibility.ok ? "CONFIGURATION VALID" : "REVIEW CONFIGURATION"}</span>
+          </span>
+          <span className="mobile-cost-values">
+            <span className="mobile-cost-value">
+              <small>Per request</small>
+              <strong>{snapshot.requestCost ? formatUsd(snapshot.requestCost.totalCostUsd) : "—"}</strong>
+            </span>
+            <span className="mobile-cost-value">
+              <small>Per month</small>
+              <strong>{snapshot.monthlyProjection ? formatUsd(snapshot.monthlyProjection.projectedMonthlyCostUsd) : "—"}</strong>
+            </span>
+            <ChevronDown className="mobile-cost-chevron" size={17} />
+          </span>
+          <span className="mobile-cost-hint">Estimate only · Updates as you adjust</span>
+        </summary>
+        <div className="mobile-cost-sheet">
+          <div className="mobile-cost-sheet-heading">
+            <strong>How this estimate adds up</strong>
+            <span>Pricing snapshot · {snapshot.requestCost?.snapshotDate ?? "unavailable"}</span>
+          </div>
+          {snapshot.requestCost?.lineItems.length ? snapshot.requestCost.lineItems.map((item) => (
+            <div className="mobile-cost-line" key={item.id}>
+              <span>{item.label}</span>
+              <strong>{formatUsd(item.costUsd)}</strong>
+            </div>
+          )) : <p className="empty-inline">A request breakdown is unavailable for this model snapshot.</p>}
+          <div className="mobile-cost-total">
+            <span>Estimated request total</span>
+            <strong>{snapshot.requestCost ? formatUsd(snapshot.requestCost.totalCostUsd) : "—"}</strong>
+          </div>
+          <p className="mobile-cost-disclaimer">This is a modelled estimate using your entered usage and the selected pricing snapshot. It is not a provider quote or invoice.</p>
+          <details className="mobile-cost-exclusions">
+            <summary>Assumptions and exclusions <ChevronDown size={13} /></summary>
+            <ul>
+              {snapshot.requestCost?.notes.slice(0, 4).map((note, index) => <li key={index}>{note}</li>)}
+              {snapshot.requestCost?.excludedComponents.map((item) => <li key={item.id}><strong>{item.label}:</strong> {item.reason}</li>)}
+            </ul>
+          </details>
+        </div>
+      </details>
     </main>
   );
 }

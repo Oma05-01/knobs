@@ -144,8 +144,9 @@ export function StudioWorkspace() {
   const [mobileView, setMobileView] = useState<"model" | "usage" | "evidence">("model");
 
   const selectMobileView = (view: "model" | "usage" | "evidence") => {
+    // Keep the user's scroll position. The section switcher is sticky on phones,
+    // so changing views should not create an unexpected jump to the page top.
     setMobileView(view);
-    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
   };
 
   const notice = useStudioStore((state) => state.scenarioNotice);
@@ -280,6 +281,206 @@ export function StudioWorkspace() {
         <button type="button" aria-pressed={mobileView === "usage"} onClick={() => selectMobileView("usage")}>Usage</button>
         <button type="button" aria-pressed={mobileView === "evidence"} onClick={() => selectMobileView("evidence")}>Evidence</button>
       </nav>
+
+      <section className="surface-panel mobile-model-panel" aria-label="Model configuration">
+        <div className="mobile-panel-heading">
+          <div>
+            <span className="mobile-overline">START HERE</span>
+            <h2>Choose your model</h2>
+            <p>Pick a model, then adjust how much reasoning effort it uses.</p>
+          </div>
+          <span className="mobile-model-provider">{provider?.displayName ?? model.providerName}</span>
+        </div>
+
+        <label className="mobile-model-select">
+          <span className="mobile-field-label">MODEL</span>
+          <span className="select-wrap select-model-wrap">
+            <select value={model.id} onChange={(event) => onModelChange(event.target.value)} aria-label="Select model">
+              {modelRegistry.providers.map((item) => (
+                <optgroup label={item.displayName} key={item.id}>
+                  {item.models.map((providerModel) => (
+                    <option key={providerModel.id} value={providerModel.id}>{providerModel.displayName}</option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+            <ChevronDown size={15} />
+          </span>
+          <span className="mobile-model-meta">
+            <span>{formatTokens(model.contextWindowTokens)} context</span>
+            <i />
+            <span>Up to {formatTokens(model.maxOutputTokens)} output</span>
+            {provider?.documentationUrl && (
+              <a href={provider.documentationUrl} target="_blank" rel="noreferrer">Provider details <ExternalLink size={11} /></a>
+            )}
+          </span>
+        </label>
+
+        <div className="mobile-primary-control">
+          <div className="mobile-control-heading">
+            <div>
+              <span className="mobile-field-label">REASONING EFFORT</span>
+              <p>How much effort the model may spend working through a task.</p>
+            </div>
+            <span className="mobile-current-value">{effortValue === "auto" ? "Auto" : titleCase(effortValue)}</span>
+          </div>
+          <div className="effort-selector effort-selector-mobile" role="group" aria-label="Reasoning effort">
+            {effortOptions.map((effort) => (
+              <button
+                className={effortValue === effort ? "is-selected" : ""}
+                type="button"
+                key={effort}
+                onClick={() => setReasoningEffort(effort === "auto" ? undefined : effort)}
+                aria-pressed={effortValue === effort}
+              >
+                {effort === "auto" ? "Auto" : titleCase(effort)}
+              </button>
+            ))}
+          </div>
+          <p className="mobile-control-note">Effort settings are provider-specific. They don&apos;t guarantee a fixed number of reasoning tokens.</p>
+        </div>
+
+        <div className="mobile-output-control">
+          <div className="mobile-output-copy">
+            <span className="mobile-field-label">RESPONSE LIMIT</span>
+            <small>Maximum response size per request.</small>
+          </div>
+          <RotaryControl
+            label="Response limit"
+            value={outputCeiling}
+            min={128}
+            max={outputControlLimit}
+            step={outputControlLimit > model.maxOutputTokens ? 256 : 128}
+            formatter={formatTokens}
+            onChange={(value) => updateConfiguration({ maxOutputTokens: value })}
+            size="small"
+          />
+        </div>
+
+        <div className={`mobile-compatibility${snapshot.compatibility.ok ? " is-valid" : " is-warning"}`}>
+          <span className="mobile-compatibility-icon">
+            {snapshot.compatibility.ok ? <Check size={15} /> : <AlertTriangle size={15} />}
+          </span>
+          <span className="mobile-compatibility-copy">
+            <strong>{snapshot.compatibility.ok ? "Settings look compatible" : "A setting needs attention"}</strong>
+            <small>{snapshot.compatibility.ok ? "No known conflicts for this model and API." : `${snapshot.compatibility.issues.length} compatibility issue${snapshot.compatibility.issues.length === 1 ? "" : "s"} to review.`}</small>
+          </span>
+          {!snapshot.compatibility.ok && (
+            <details className="mobile-compatibility-details">
+              <summary>Review</summary>
+              <ul className="issue-list">
+                {snapshot.compatibility.issues.map((issue, index) => (
+                  <li key={`${issue.field}-${index}`}><strong>{titleCase(issue.field)}:</strong> {issue.message}</li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </div>
+
+        <details className="mobile-advanced-settings">
+          <summary>
+            <span><SlidersHorizontal size={15} /> More settings</span>
+            <span className="mobile-advanced-summary">API, tools and model limits <ChevronDown size={15} /></span>
+          </summary>
+          <div className="mobile-advanced-content">
+            <label className="field-block">
+              <span className="field-label">API SURFACE</span>
+              <span className="select-wrap">
+                <select
+                  value={configuration.apiSurface ?? model.recommendedApiSurface}
+                  onChange={(event) => updateConfiguration({ apiSurface: event.target.value as NonNullable<StudioConfiguration["apiSurface"]> })}
+                  aria-label="Select API surface"
+                >
+                  {model.apiSurfaces.map((surface) => <option value={surface} key={surface}>{API_LABELS[surface] ?? surface}</option>)}
+                </select>
+                <ChevronDown size={15} />
+              </span>
+              <span className="field-footnote">{model.apiSurfaces.length} supported surface{model.apiSurfaces.length === 1 ? "" : "s"} for this model</span>
+            </label>
+
+            {reasoningModes.length > 0 && (
+              <div className="mobile-advanced-field">
+                <span className="field-label">REASONING MODE</span>
+                <div className="mode-switch" role="group" aria-label="Reasoning mode">
+                  <button
+                    type="button"
+                    className={!configuration.reasoningMode ? "is-selected" : ""}
+                    onClick={() => setReasoningMode(undefined)}
+                    aria-pressed={!configuration.reasoningMode}
+                  >Default</button>
+                  {reasoningModes.map((mode) => (
+                    <button
+                      type="button"
+                      key={mode}
+                      className={configuration.reasoningMode === mode ? "is-selected" : ""}
+                      onClick={() => setReasoningMode(mode)}
+                      aria-pressed={configuration.reasoningMode === mode}
+                    >{titleCase(mode)}</button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {model.longDecodeMaxOutputTokens && (
+              <button
+                type="button"
+                className={`background-switch${configuration.backgroundExecution ? " is-enabled" : ""}`}
+                aria-pressed={configuration.backgroundExecution}
+                onClick={() => updateConfiguration({ backgroundExecution: !configuration.backgroundExecution })}
+              >
+                <span className="background-switch-led"><Zap size={12} /></span>
+                <span className="background-copy"><strong>Background execution</strong><small>Required above {formatTokens(model.maxOutputTokens)} output tokens.</small></span>
+                <span className="background-state">{configuration.backgroundExecution ? "ON" : "OFF"}</span>
+              </button>
+            )}
+
+            <SamplingSupport modelId={model.id} />
+
+            <details className="mobile-model-specs">
+              <summary>Model limits and details <ChevronDown size={13} /></summary>
+              <div className="spec-strip" aria-label="Model limits">
+                <div className="spec-cell"><span>CONTEXT WINDOW</span><strong>{formatTokens(model.contextWindowTokens)}</strong></div>
+                <div className="spec-cell"><span>MAX INPUT</span><strong>{model.maxInputTokens ? formatTokens(model.maxInputTokens) : "Unified"}</strong></div>
+                <div className="spec-cell"><span>{model.longDecodeMaxOutputTokens ? "SYNC OUTPUT" : "MAX OUTPUT"}</span><strong>{formatTokens(model.maxOutputTokens)}</strong></div>
+                <div className="spec-cell spec-provider"><span>PROVIDER</span><strong>{model.providerName}</strong></div>
+              </div>
+            </details>
+
+            <details className="toolchain-details">
+              <summary className="toolchain-summary">
+                <span>TOOLS AND CONNECTED CAPABILITIES</span>
+                <strong>{configuration.enabledTools.length} enabled / {model.tools.length} available</strong>
+                <ChevronDown size={14} />
+              </summary>
+              <div className="toolchain-content">
+                <p className="toolchain-note"><Info size={13} /> Tools extend a model workflow; they don&apos;t change the base model. Some tools require a specific API surface.</p>
+                {model.tools.length > 0 ? (
+                  <div className="tool-grid">
+                    {model.tools.map((toolId) => {
+                      const enabled = configuration.enabledTools.includes(toolId);
+                      return (
+                        <button
+                          type="button"
+                          className={`tool-switch${enabled ? " is-enabled" : ""}`}
+                          key={toolId}
+                          aria-pressed={enabled}
+                          onClick={() => onToolToggle(toolId)}
+                        >
+                          <span className="tool-switch-indicator">{enabled ? <Check size={11} /> : <span />}</span>
+                          <span>{TOOL_LABELS[toolId] ?? titleCase(toolId)}</span>
+                          <span className="tool-switch-state">{enabled ? "ON" : "OFF"}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <p className="empty-inline">No tools are listed for this model in the current registry snapshot.</p>
+                )}
+              </div>
+            </details>
+          </div>
+        </details>
+      </section>
 
       <div className="studio-layout">
         <section className="surface-panel console-panel">
@@ -594,6 +795,99 @@ export function StudioWorkspace() {
           </div>
         </div>
         <div className={`workload-footnote${outputEstimateExceedsCeiling ? " workload-warning" : ""}`}><Info size={13} /> {outputEstimateExceedsCeiling ? `The average output estimate (${formatTokens(estimatedUsage.outputTokens)}) is above the configured output ceiling (${formatTokens(outputCeiling)}). Adjust one before treating this workload as feasible.` : "Cached input, cache writes, reasoning-token telemetry and metered tool usage are separate pricing dimensions. They remain at their current values unless explicitly entered elsewhere."}</div>
+      </section>
+
+      <section className="surface-panel mobile-evidence-panel" aria-label="Model evidence summary">
+        <div className="mobile-panel-heading">
+          <div>
+            <span className="mobile-overline">PUBLISHED RESEARCH</span>
+            <h2>What do we know?</h2>
+            <p>Only results linked to this exact model version are shown.</p>
+          </div>
+          <span className="mobile-evidence-date">{formatDate(evidenceProfile?.researchSnapshot ?? modelRegistry.snapshotDate)}</span>
+        </div>
+
+        <div className="mobile-evidence-stats">
+          <div><strong>{measuredDimensions}/{evidenceProfile?.dimensions.length ?? 0}</strong><span>Areas with direct evidence</span></div>
+          <div><strong>{totalEvidence}</strong><span>Linked observations</span></div>
+        </div>
+
+        {totalEvidence === 0 ? (
+          <div className="mobile-evidence-empty">
+            <span className="mobile-evidence-empty-icon"><Info size={18} /></span>
+            <div>
+              <strong>No published results linked yet</strong>
+              <p>We don&apos;t currently have benchmark observations connected to {model.displayName}. This does not mean the model performs poorly; it means we don&apos;t have verified results to show.</p>
+            </div>
+          </div>
+        ) : (
+          <div className="mobile-evidence-results">
+            {evidenceProfile?.dimensions.filter((dimension) => dimension.evidence.length > 0).map((dimension) => (
+              <details className="mobile-evidence-dimension" key={dimension.dimension}>
+                <summary><span>{dimension.label}</span><strong>{dimension.evidence.length} result{dimension.evidence.length === 1 ? "" : "s"}</strong><ChevronDown size={14} /></summary>
+                {dimension.evidence.map((item) => (
+                  <div className="mobile-evidence-record" key={item.observationId}>
+                    <strong>{item.benchmarkName}</strong>
+                    <span>{item.score.toLocaleString("en-US", { maximumFractionDigits: 2 })} {item.scoreUnit.replaceAll("_", " ")} · {item.benchmarkVersionAsReported}</span>
+                    <small>{item.publisher} · {formatDate(item.publishedAt)} · {item.modelNameAsReported} ({item.configurationAsReported})</small>
+                    <a href={item.sourceUrl} target="_blank" rel="noreferrer">View source <ExternalLink size={11} /></a>
+                  </div>
+                ))}
+              </details>
+            ))}
+            {contextualEvidence.map((item) => (
+              <div className="mobile-evidence-record" key={item.observationId}>
+                <strong>{item.benchmarkName}</strong>
+                <span>{item.score.toLocaleString("en-US", { maximumFractionDigits: 2 })} {item.scoreUnit.replaceAll("_", " ")} · {item.benchmarkVersionAsReported}</span>
+                <small>Composite result · {item.publisher} · {item.modelNameAsReported}</small>
+                <a href={item.sourceUrl} target="_blank" rel="noreferrer">View source <ExternalLink size={11} /></a>
+              </div>
+            ))}
+            {agentEvidence.length > 0 && (
+              <details className="mobile-evidence-class">
+                <summary>Model + tool / agent results ({agentEvidence.length}) <ChevronDown size={13} /></summary>
+                {agentEvidence.map((item) => <EvidenceItem evidence={item} key={item.observationId} />)}
+              </details>
+            )}
+            {supplementaryEvidence.length > 0 && (
+              <details className="mobile-evidence-class">
+                <summary>Supplementary results ({supplementaryEvidence.length}) <ChevronDown size={13} /></summary>
+                {supplementaryEvidence.map((item) => <EvidenceItem evidence={item} key={item.observationId} />)}
+              </details>
+            )}
+            {historicalEvidence.length > 0 && (
+              <details className="mobile-evidence-class">
+                <summary>Historical results ({historicalEvidence.length}) <ChevronDown size={13} /></summary>
+                {historicalEvidence.map((item) => <EvidenceItem evidence={item} key={item.observationId} />)}
+              </details>
+            )}
+          </div>
+        )}
+
+        <details className="mobile-evidence-dimensions">
+          <summary>Browse all capability areas <ChevronDown size={14} /></summary>
+          <div>
+            {evidenceProfile?.dimensions.map((dimension) => (
+              <div className="mobile-dimension-row" key={dimension.dimension}>
+                <span>{dimension.label}</span>
+                <strong className={dimension.status === "published_evidence_available" ? "has-evidence" : ""}>
+                  {dimension.status === "published_evidence_available" ? `${dimension.evidence.length} linked` : "Not measured"}
+                </strong>
+              </div>
+            ))}
+          </div>
+        </details>
+
+        <div className="mobile-evidence-footnote">
+          <ShieldCheck size={14} />
+          <span>Scores are tied to their reported model version, benchmark, configuration and test conditions. We don&apos;t turn missing data into a score.</span>
+        </div>
+
+        <div className="mobile-configuration-evidence">
+          <span className="field-label">DO SETTINGS CHANGE PERFORMANCE?</span>
+          <strong>Not measured by Knobs yet</strong>
+          <p>We need matched experiments before claiming that a configuration change improves a model&apos;s results.</p>
+        </div>
       </section>
 
       <section className="surface-panel evidence-panel">
