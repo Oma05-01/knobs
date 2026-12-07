@@ -1,9 +1,14 @@
-﻿export default function EconomicsPage() {
+import { ModulePlaceholder } from "../../components/layout/module-placeholder";
+
+export default function EconomicsPage() {
   return (
-    <main className="min-h-screen p-8">
-      <p className="text-xs uppercase tracking-[0.24em] text-muted-foreground">Knobs / Workspace</p>
-      <h1 className="mt-3 text-3xl font-semibold">Economics</h1>
-      <p className="mt-2 max-w-2xl text-muted-foreground">Explore request volume, token usage, pricing and cost per successful task.</p>
-    </main>
+    <ModulePlaceholder
+      number="03"
+      eyebrow="AI ECONOMICS"
+      title="Understand the" 
+      accent="cost curve."
+      description="Explore token mix, caching, tool charges, workload volume and cost per successful task using provider-specific pricing rules."
+      focus="Usage distributions, pricing scenarios and unit economics"
+    />
   );
 }

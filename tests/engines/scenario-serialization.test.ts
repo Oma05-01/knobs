@@ -7,7 +7,6 @@ import {
   encodeStudioScenario,
   readStudioScenarioFromUrl,
 } from "../../src/engines/scenario-serialization";
-import { useStudioStore } from "../../src/store/studio-store";
 
 const validConfiguration = {
   modelId: "gpt-6.2-astra",
